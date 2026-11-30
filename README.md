@@ -1,5 +1,9 @@
 # Lumina: Η Ιστορία & Τέχνη της Φωτογραφίας (v3)
 
+**▶ Δες το ζωντανά / Live: https://kpolic11.github.io/Luminna---Learn-about-Photography/**
+
+![Lumina: αρχική σελίδα](docs/img/arxiki.jpg)
+
 Δίγλωσση (ελληνικά / English) εφαρμογή αναφοράς για τη φωτογραφία, από τον αρχάριο ως τον επαγγελματία.
 
 ## Τι περιέχει
@@ -54,6 +58,13 @@
 1. `npm install`
 2. Βάλε `GEMINI_API_KEY` στο `.env` (δες `.env.example`). Χρειάζεται μόνο για την αφήγηση φωνής.
 3. `npm run dev`
+
+Η ζωντανή σελίδα ξαναχτίζεται μόνη της σε κάθε αλλαγή στο `main` (`.github/workflows/pages.yml`). Εκεί δεν υπάρχει διακομιστής, οπότε η αφήγηση γίνεται με τη φωνή του browser.
+
+### Παλιότερες εκδόσεις
+- κλάδος `palia/v3`: η v3 (πρώην αποθετήριο V3) · λήψη [v3-teliko](https://github.com/kpolic11/Luminna---Learn-about-Photography/releases/tag/v3-teliko) (πρώην Flumina)
+- κλάδος `palia/v1-istoria`: η πρώτη έκδοση (πρώην History-of-Photography-greek)
+- κλάδοι `teaching-v4`, `design-v5`: δουλειά σε εξέλιξη
 
 ---
 
