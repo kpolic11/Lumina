@@ -1,0 +1,36 @@
+# Ζωντανή σελίδα στο GitHub Pages: σε κάθε push στο main χτίζεται η εφαρμογή (μόνο το κομμάτι του browser)
+# και ανεβαίνει στη διεύθυνση https://kpolic11.github.io/<όνομα αποθετηρίου>/.
+# Χωρίς διακομιστή: η αφήγηση περνά αυτόματα στη φωνή του browser (δεν χρειάζεται κλειδί Gemini).
+name: Σελίδα (GitHub Pages)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bunx vite build --base ./
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
