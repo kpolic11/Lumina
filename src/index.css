@@ -1,16 +1,41 @@
 @import "tailwindcss";
 @import "./theme.css";
+@import "@fontsource-variable/commissioner/full.css";
 
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Commissioner Variable', 'Commissioner', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'ss01' 0;
+    -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, .font-display {
-    font-family: 'Cinzel', serif;
+    font-family: 'Commissioner Variable', 'Commissioner', system-ui, sans-serif;
+    font-variation-settings: 'FLAR' 30;
+    letter-spacing: -0.02em;
   }
+  /* Reading text: same family, a touch larger rhythm (no serif, no Times) */
   .font-serif-reading {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Commissioner Variable', 'Commissioner', system-ui, sans-serif;
+    letter-spacing: 0.002em;
   }
+}
+
+/* «Archive label» style for counters, captions and metadata (beats the utility) */
+.font-mono {
+  font-family: 'Commissioner Variable', 'Commissioner', system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Calmer, more editorial corners */
+@theme {
+  /* Second accent: rust, for the archive / history side (dark-theme value) */
+  --color-rust: oklch(74% 0.1 50);
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.875rem;
 }
 
 /* Custom scrollbars */
@@ -35,4 +60,18 @@
   box-shadow: 0 0 0 6px rgb(245 158 11 / 0.14);
   border-radius: 6px;
   transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Lesson photo walks: annotations fade/scale in step by step */
+@keyframes ann-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.ann-in {
+  animation: ann-in 0.45s ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ann-in { animation: none; }
 }
