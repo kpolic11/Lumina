@@ -1,6 +1,8 @@
 # Lumina: Η Ιστορία & Τέχνη της Φωτογραφίας (v5)
 
-**▶ Δες το ζωντανά / Live: https://kpolic11.github.io/Lumina/**
+**▶ Δες το ζωντανά / Live**
+- **v5** (τελευταία έκδοση / latest): https://kpolic11.github.io/Lumina/ (αφήγηση με τη φωνή του browser)
+- **v3 με φωνή Gemini** / with Gemini narration: https://luminna-lap.ai.studio/
 
 ![Lumina: αρχική σελίδα](docs/img/arxiki.jpg)
 
