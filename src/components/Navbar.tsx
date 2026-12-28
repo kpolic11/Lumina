@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Volume2, BookOpen, GraduationCap, Library, Clock, Sliders, HelpCircle, Menu, X, Search } from 'lucide-react';
+import { Volume2, BookOpen, GraduationCap, Library, Clock, Sliders, HelpCircle, Menu, X, Search, Users } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from '../theme/ThemeToggle';
@@ -25,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({ page, canListen = false, onPlayT
     { id: 'timelines', label: ui.site.timelines, icon: Clock },
     { id: 'tools', label: ui.site.tools, icon: Sliders },
     { id: 'quiz', label: ui.site.quiz, icon: HelpCircle },
+    { id: 'community', label: ui.site.community, icon: Users },
   ];
 
   const linkClass = (active: boolean) =>

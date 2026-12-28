@@ -155,15 +155,16 @@ export const NdCalc: React.FC = () => {
         <Field label={tr(l, 'Ταχύτητα χωρίς φίλτρο (μέτρησε πρώτα)', 'Shutter without filter (meter first)')}>
           <Select value={base} onChange={setBase} options={BASES.map((b) => ({ v: b, label: fmtTime(b, l) }))} />
         </Field>
-        <Field label={tr(l, 'Φίλτρο ND', 'ND filter')}>
-          <div className="flex flex-wrap gap-1.5">
+        <div>
+          <span className="text-sm text-stone-400">{tr(l, 'Φίλτρο ND', 'ND filter')}</span>
+          <div className="mt-1 flex flex-wrap gap-1.5">
             {ND.map((x) => (
               <button key={x.s} onClick={() => setStops(x.s)} className={`px-2.5 py-1.5 rounded-full text-xs border ${stops === x.s ? 'bg-[#b45309] border-[#b45309] text-white' : 'border-stone-700 text-stone-300'}`}>
                 {x.s} stop · {x.n}
               </button>
             ))}
           </div>
-        </Field>
+        </div>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] items-stretch">
         <Big label={tr(l, 'Νέα ταχύτητα', 'New shutter')} value={fmtTime(t, l)} sub={t > 30 ? tr(l, 'Πάνω από 30″: βάλε τη μηχανή σε Bulb και χρονόμετρο.', 'Over 30″: set the camera to Bulb and use a timer.') : undefined} accent />

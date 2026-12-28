@@ -33,7 +33,7 @@ export const TOOLS: Tool[] = [
           config={{
             controls: ['mode', 'light', 'aperture', 'shutter', 'iso', 'comp', 'focus', 'focal', 'sensor', 'wb', 'shake', 'loupe'],
             panels: ['meter', 'histogram', 'dof', 'motion', 'noise'],
-            init: { N: 4, t: 1 / 250, iso: 200, focus: 4, f: 50, sceneEV: 13, lightK: 6500, camK: 6500, mode: 'M' },
+            init: { N: 5.6, t: 1 / 250, iso: 100, focus: 4, f: 50, sceneEV: 13, lightK: 6500, camK: 6500, mode: 'M' },
           }}
         />
       </Lazy>

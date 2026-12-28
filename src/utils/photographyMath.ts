@@ -139,10 +139,10 @@ export function calculateGrainNoise(iso: number, lang: Lang = 'el'): GrainNoiseR
  */
 export function formatShutterSpeed(seconds: number): string {
   if (seconds >= 1) {
-    return `${seconds}s`;
+    return `${seconds}″`;
   }
   const denominator = Math.round(1 / seconds);
-  return `1/${denominator}s`;
+  return `1/${denominator}`;
 }
 
 /**

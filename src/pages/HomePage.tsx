@@ -46,7 +46,9 @@ const COPY = {
       ['glossary', 'Λεξικό όρων', 'Από το stop ως το bokeh, με απλά λόγια.'],
     ] as [string, string, string][],
     tools: 'Εργαλεία & κουίζ',
-    toolsSub: 'Προσομοιωτής έκθεσης, εργαλείο σύνθεσης, ερωτήσεις για εξάσκηση.',
+    toolsSub: '19 εργαλεία: μηχανή 3D, στούντιο φωτός, σύνθεση, υπολογιστές. Και 470 ερωτήσεις με εξετάσεις επιπέδου.',
+    community: 'Φωτογραφική κοινότητα',
+    communitySub: 'Λέσχες, ομάδες, μουσεία και αρχεία σε όλη την Ελλάδα. Βρες ανθρώπους κοντά σου για να φωτογραφίζετε μαζί.',
   },
   en: {
     label: 'Lumina · School of photography',
@@ -87,7 +89,9 @@ const COPY = {
       ['glossary', 'Glossary', 'From stop to bokeh, in plain words.'],
     ] as [string, string, string][],
     tools: 'Tools & quizzes',
-    toolsSub: 'Exposure simulator, composition tool, practice questions.',
+    toolsSub: '19 tools: 3D camera, light studio, composition, calculators. And 470 questions with level exams.',
+    community: 'Photography community',
+    communitySub: 'Clubs, groups, museums and archives across Greece. Find people near you to photograph with.',
   },
 };
 
@@ -111,6 +115,17 @@ export const HomePage: React.FC = () => {
   const C = lang === 'el' ? COPY.el : COPY.en;
   const historyCount = content.chapters.filter((c) => c.part !== 'guide').length;
   const done = useMemo(learnedCount, []);
+  // the next lesson to open: the first one not marked as learned, in School order
+  const nextLesson = useMemo(() => {
+    let learned: Record<string, boolean> = {};
+    try {
+      learned = JSON.parse(window.localStorage.getItem('lumina.lab.learned') || '{}');
+    } catch {
+      /* ignore */
+    }
+    for (const m of content.modules) for (const l of m.lessons) if (!learned[l.id]) return href('school', m.id, l.id);
+    return href('school');
+  }, [content]);
   const levels = useMemo(
     () =>
       ([1, 2, 3, 4] as SchoolLevel[]).map((lv) => {
@@ -129,7 +144,7 @@ export const HomePage: React.FC = () => {
           <h1 className="mt-5 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-display font-bold text-stone-100 max-w-[15ch]">{C.title}</h1>
           <p className="mt-6 text-lg text-stone-300 leading-relaxed max-w-[58ch]">{C.intro}</p>
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-            <a href={href('school')} className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 font-semibold text-[15px]">
+            <a href={nextLesson} className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 font-semibold text-[15px]">
               {done > 0 ? C.resume(done) : C.start}
               <ArrowRight className="w-4 h-4" />
             </a>
@@ -248,6 +263,13 @@ export const HomePage: React.FC = () => {
           <span className="font-semibold text-stone-100">{C.tools}</span>
           <span className="text-sm text-stone-400 flex items-center gap-2">
             {C.toolsSub}
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </span>
+        </a>
+        <a href={href('community')} className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 border border-stone-800 p-5 hover:bg-stone-900 group">
+          <span className="font-semibold text-stone-100">{C.community}</span>
+          <span className="text-sm text-stone-400 flex items-center gap-2">
+            {C.communitySub}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </span>
         </a>

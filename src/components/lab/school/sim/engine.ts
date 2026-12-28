@@ -224,7 +224,7 @@ void main() {
   e += (0.55 * vec3(lumN) + 0.45 * n) * sqrt(max(e, 0.0) + 9.0);
   c = max(e * uGain / uFwc, 0.0);
   c *= uWB;
-  c = aces(c * 0.85);
+  c = min(aces(c * 0.85) * 1.12, vec3(1.0)); // a sensor clips about 3.5 stops above mid-grey
   gl_FragColor = vec4(srgb(c), 1.0);
 }
 `;
@@ -507,7 +507,7 @@ export class CameraSimEngine {
     this.hemi.color.copy(c).lerp(new THREE.Color(0.75, 0.85, 1.1), sunOn ? 0.5 : 0.2);
     this.hemi.intensity = (sunOn ? 0.55 : 6.0) * k;
     const sm = this.sky.material as THREE.ShaderMaterial;
-    sm.uniforms.uK.value = (sunOn ? 1.15 : 1.6) * k;
+    sm.uniforms.uK.value = (sunOn ? 2.2 : 4.0) * k; // sky ≈ 2 stops (clear) to 2.5 stops (overcast) above a grey card
     (sm.uniforms.uTop.value as THREE.Color).set(st.sceneEV >= 13 ? 0x4a72c8 : st.sceneEV >= 11 ? 0x8a94a6 : 0x34405e);
     (sm.uniforms.uHor.value as THREE.Color).copy(c).lerp(new THREE.Color(0.62, 0.72, 0.9), st.sceneEV >= 13 ? 0.55 : 0.2).multiplyScalar(0.9);
     // bulbs: fixed absolute brightness (≈ a few hundred cd/m² in this scale)
@@ -537,7 +537,9 @@ export class CameraSimEngine {
     const omega = Math.PI * 2 * 1.6; // pinwheel, rev/s
     const moving = st.t >= 1 / 2000;
     const shakeAmp = st.shake ? Math.max(0, st.t * (st.f / 50) * 0.012) : 0; // radians-ish
-    const K = !moving ? 1 : Math.min(24, Math.max(2, Math.ceil(Math.log2(st.t * 4000) * 3)));
+    // as many sub-frames as the motion during the exposure needs (≈ one per 8° of pinwheel turn or shake)
+    const sweep = Math.max(omega * st.t, shakeAmp * 2) * (180 / Math.PI);
+    const K = !moving ? 1 : Math.min(24, Math.max(1, Math.ceil(sweep / 8)));
     R.setRenderTarget(this.acc);
     R.setClearColor(0x000000, 1);
     R.clear();

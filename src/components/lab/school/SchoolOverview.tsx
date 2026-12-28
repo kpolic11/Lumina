@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, ChevronDown, ListChecks, Play, Trophy } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ListChecks, Play, Trophy, Users } from 'lucide-react';
 import type { Lesson, ModuleKind, SchoolLevel } from '../../../data/types';
 import type { Module } from '../../../data';
 import { useLanguage } from '../../../i18n/LanguageContext';
@@ -251,6 +251,16 @@ export const SchoolOverview: React.FC<Props> = ({ modules, levels, learned, cand
           </div>
         </div>
       </section>
+      <a href={href('community')} className="mt-6 flex items-center gap-4 rounded-2xl border border-stone-800 bg-stone-900/60 p-4 md:p-5 hover:border-amber-500/60 group">
+        <span className="w-11 h-11 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+          <Users className="w-5 h-5" />
+        </span>
+        <span className="flex-1">
+          <span className="block font-semibold text-stone-100">{lang === 'en' ? 'Photograph with others, if you want' : 'Φωτογράφισε και με άλλους, αν θέλεις'}</span>
+          <span className="block text-sm text-stone-400 mt-0.5">{lang === 'en' ? 'The School is self-study. For company, outings and exhibitions, find a club or group near you.' : 'Η Σχολή είναι αυτοδιδασκαλία. Για παρέα, εξορμήσεις και εκθέσεις, βρες λέσχη ή ομάδα κοντά σου.'}</span>
+        </span>
+        <ArrowRight className="w-5 h-5 text-stone-500 group-hover:translate-x-1 transition-transform" />
+      </a>
     </div>
   );
 };
