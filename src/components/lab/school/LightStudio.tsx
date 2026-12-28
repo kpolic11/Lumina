@@ -25,35 +25,63 @@ const TXT = {
   el: {
     title: '3 · Παίξε με το φως',
     sub: 'Σύρε τη λάμπα γύρω από το κεφάλι (κάτοψη) ή πάνω-κάτω (πλάγια όψη). Άλλαξε το μέγεθος της πηγής και κοίτα τις σκιές.',
-    top: 'Κάτοψη · από πού',
-    side: 'Πλάγια όψη · πόσο ψηλά',
+    top: 'Κάτοψη · γύρω',
+    side: 'Πλάγια όψη · ύψος',
     size: 'Μέγεθος πηγής',
     sizes: ['Γυμνή λάμπα', 'Μικρός προβολέας', 'Ομπρέλα', 'Softbox', 'Μεγάλο παράθυρο'],
     hard: 'Σκληρό',
     soft: 'Μαλακό',
     cam: 'μηχανή',
     presets: 'Δοκίμασε',
-    p: { front: 'Μπροστινό', side: 'Πλάγιο', back: 'Κόντρα', rem: 'Rembrandt', top: 'Από πάνω', below: 'Από κάτω' } as Record<string, string>,
+    p: { front: 'Μπροστινό', side: 'Πλάγιο', back: 'Κόντρα', rem: 'Rembrandt', bfly: 'Πεταλούδα', top: 'Από πάνω', below: 'Από κάτω' } as Record<string, string>,
     loading: 'Φορτώνει το στούντιο…',
     credit: '3D σάρωση κεφαλιού: Lee Perry-Smith (Infinite Realities) · CC BY 3.0',
     look: 'Τι να κοιτάξεις',
+    goal: 'Πρόκληση',
+    goals: [
+      'Κάνε το πρόσωπο να φαίνεται επίπεδο, χωρίς σκιές.',
+      'Χώρισε το πρόσωπο στη μέση: μισό φως, μισό σκοτάδι.',
+      'Φώτισε μόνο το περίγραμμα, με τη λάμπα πίσω από το κεφάλι.',
+      'Φτιάξε τρομακτικό φως «από κάτω», σαν φακό στο πρόσωπο.',
+      'Κάνε πλάγιο φως αλλά μαλακό, σαν από μεγάλο παράθυρο.',
+      'Βρες το φως Rembrandt: λοξά και ψηλά.',
+      'Φτιάξε «πεταλούδα»: μια μικρή σκιά ακριβώς κάτω από τη μύτη.',
+    ],
+    done: 'Μπράβο! Το βρήκες.',
+    next: 'Επόμενη πρόκληση',
+    hint: 'Σύρε τη λάμπα και άλλαξε το μέγεθος μέχρι να γίνει.',
+    score: (n: number, t: number) => `${n} από ${t}`,
     deg: (az: number, el: number) => `${az}° γύρω · ${el > 0 ? '+' : ''}${el}° ύψος`,
   },
   en: {
     title: '3 · Play with the light',
     sub: 'Drag the lamp around the head (top view) or up and down (side view). Change the size of the source and watch the shadows.',
-    top: 'Top view · where from',
-    side: 'Side view · how high',
+    top: 'Top view · around',
+    side: 'Side view · height',
     size: 'Source size',
     sizes: ['Bare bulb', 'Small spot', 'Umbrella', 'Softbox', 'Big window'],
     hard: 'Hard',
     soft: 'Soft',
     cam: 'camera',
     presets: 'Try',
-    p: { front: 'Front', side: 'Side', back: 'Back', rem: 'Rembrandt', top: 'From above', below: 'From below' } as Record<string, string>,
+    p: { front: 'Front', side: 'Side', back: 'Back', rem: 'Rembrandt', bfly: 'Butterfly', top: 'From above', below: 'From below' } as Record<string, string>,
     loading: 'Loading the studio…',
     credit: '3D head scan: Lee Perry-Smith (Infinite Realities) · CC BY 3.0',
     look: 'What to look at',
+    goal: 'Challenge',
+    goals: [
+      'Make the face look flat, without shadows.',
+      'Split the face in two: half light, half dark.',
+      'Light only the outline, with the lamp behind the head.',
+      'Make scary light from below, like a torch under the face.',
+      'Make side light, but soft, like a big window.',
+      'Find Rembrandt light: angled and high.',
+      'Make butterfly light: a small shadow right under the nose.',
+    ],
+    done: 'Well done! You found it.',
+    next: 'Next challenge',
+    hint: 'Drag the lamp and change the size until it works.',
+    score: (n: number, t: number) => `${n} of ${t}`,
     deg: (az: number, el: number) => `${az}° around · ${el > 0 ? '+' : ''}${el}° height`,
   },
 };
@@ -63,8 +91,19 @@ const PRESETS: Preset[] = [
   { k: 'side', az: 90, el: 5, size: 1 },
   { k: 'back', az: 165, el: 20, size: 1 },
   { k: 'rem', az: 60, el: 42, size: 1 },
+  { k: 'bfly', az: 0, el: 45, size: 2 },
   { k: 'top', az: 10, el: 78, size: 1 },
   { k: 'below', az: 5, el: -40, size: 1 },
+];
+
+const GOALS: ((az: number, el: number, size: number) => boolean)[] = [
+  (az, el) => az <= 10 && el > -15 && el < 30,
+  (az, el) => az >= 80 && az <= 100 && el > -15 && el < 30,
+  (az) => az >= 140,
+  (az, el) => el <= -25 && az < 60,
+  (az, el, size) => az >= 75 && az <= 115 && el < 45 && size >= 3,
+  (az, el) => az >= 35 && az <= 70 && el >= 25 && el <= 55,
+  (az, el) => az < 15 && el >= 30 && el < 65,
 ];
 
 function describe(lang: 'el' | 'en', az: number, el: number, size: number): { name: string; look: string } {
@@ -84,7 +123,9 @@ function describe(lang: 'el' | 'en', az: number, el: number, size: number): { na
     return { name: el_ ? 'Κόντρα' : 'Back light', look: (el_ ? 'Το πρόσωπο είναι στη σκιά. Φωτίζεται μόνο μια λεπτή γραμμή στο περίγραμμα, στο κεφάλι και στους ώμους: έτσι ξεχωρίζει το θέμα από το φόντο. Με φωτεινό φόντο γίνεται σιλουέτα.' : 'The face is in shadow. Only a thin line on the outline, on the head and shoulders, is lit: that separates subject from background. With a bright background it becomes a silhouette.') + edge };
   if (az >= 75)
     return { name: el_ ? 'Πλάγιο' : 'Side light', look: (el_ ? 'Η μισή πλευρά φωτίζεται και η άλλη σκοτεινιάζει, με τη γραμμή να περνά από τη μύτη. Το πρόσωπο αποκτά όγκο και δράμα.' : 'One half is lit and the other goes dark, with the line passing along the nose. The face gains volume and drama.') + edge };
-  if (az >= 30 && el >= 20)
+  if (az < 15 && el >= 30)
+    return { name: el_ ? 'Πεταλούδα' : 'Butterfly', look: (el_ ? 'Το φως είναι μπροστά και ψηλά, πάνω από τη μηχανή. Κάτω από τη μύτη σχηματίζεται μια μικρή σκιά σαν πεταλούδα και τα ζυγωματικά τονίζονται. Κλασικό φως ομορφιάς.' : 'The light is in front and high, above the camera. A small butterfly-shaped shadow forms under the nose and the cheekbones stand out. Classic beauty light.') + edge };
+  if (az >= 40 && el >= 25)
     return { name: 'Rembrandt', look: (el_ ? 'Η σκιά της μύτης ενώνεται με τη σκιά του μάγουλου και αφήνει ένα μικρό φωτεινό τρίγωνο κάτω από το μάτι της σκοτεινής πλευράς.' : 'The nose shadow joins the cheek shadow and leaves a small bright triangle under the eye on the dark side.') + edge };
   if (az >= 15)
     return { name: el_ ? 'Θηλιά (λοξό)' : 'Loop (angled)', look: (el_ ? 'Η μύτη ρίχνει μια μικρή σκιά λοξά προς το μάγουλο. Το πιο συνηθισμένο, «κολακευτικό» φως για πορτρέτο.' : 'The nose casts a small shadow angled towards the cheek. The most common, flattering portrait light.') + edge };
@@ -233,7 +274,7 @@ function place(S: Scene, az: number, el: number, size: number) {
 const TopMap: React.FC<{ az: number; size: number; cam: string; onAz: (v: number) => void }> = ({ az, size, cam, onAz }) => {
   const ref = useRef<SVGSVGElement>(null);
   const drag = useRef(false);
-  const C = { x: 90, y: 80 };
+  const C = { x: 85, y: 80 };
   const R = 58;
   const a = (az * Math.PI) / 180;
   // seen from above with the camera at the bottom: the subject's left (frame right) is to the right
@@ -242,7 +283,7 @@ const TopMap: React.FC<{ az: number; size: number; cam: string; onAz: (v: number
   const move = (e: React.PointerEvent) => {
     if (!drag.current || !ref.current) return;
     const bb = ref.current.getBoundingClientRect();
-    const x = ((e.clientX - bb.left) / bb.width) * 180 - C.x;
+    const x = ((e.clientX - bb.left) / bb.width) * 170 - C.x;
     const y = ((e.clientY - bb.top) / bb.height) * 170 - C.y;
     let d = (Math.atan2(x, y) * 180) / Math.PI; // 0 = towards the camera
     d = Math.round(Math.abs(d) / 5) * 5;
@@ -254,7 +295,7 @@ const TopMap: React.FC<{ az: number; size: number; cam: string; onAz: (v: number
   return (
     <svg
       ref={ref}
-      viewBox="0 0 180 170"
+      viewBox="0 0 170 170"
       className="w-full touch-none select-none cursor-grab active:cursor-grabbing"
       onPointerDown={(e) => {
         drag.current = true;
@@ -273,14 +314,14 @@ const TopMap: React.FC<{ az: number; size: number; cam: string; onAz: (v: number
         if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') onAz(Math.max(0, az - 5));
       }}
     >
-      <rect x="0" y="0" width="180" height="170" rx="12" fill="#151311" />
+      <rect x="0" y="0" width="170" height="170" rx="12" fill="#151311" />
       {/* zones */}
       <path d={`M${C.x} ${C.y} L${C.x + R * Math.sin(Math.PI / 6)} ${C.y + R * Math.cos(Math.PI / 6)} A${R} ${R} 0 0 0 ${C.x} ${C.y + R} Z`} fill="#f5c76b" opacity="0.07" />
       <circle cx={C.x} cy={C.y} r={R} fill="none" stroke="#57534e" strokeDasharray="3 4" />
       <text x={C.x} y={C.y - R - 4} textAnchor="middle" fontSize="8" fill="#78716c">180°</text>
-      <text x={C.x + R + 4} y={C.y + 3} fontSize="8" fill="#78716c">90°</text>
+      <text x={C.x + R + 3} y={C.y + 16} fontSize="8" fill="#78716c">90°</text>
       {/* wall */}
-      <rect x="20" y="6" width="140" height="4" fill="#57534e" />
+      <rect x="15" y="6" width="140" height="4" fill="#57534e" />
       {/* head from above, nose towards the camera */}
       <ellipse cx={C.x} cy={C.y} rx="12" ry="14" fill="#e7dfd2" />
       <path d={`M${C.x - 3.5} ${C.y + 12} L${C.x} ${C.y + 19} L${C.x + 3.5} ${C.y + 12} Z`} fill="#e7dfd2" />
@@ -301,7 +342,7 @@ const TopMap: React.FC<{ az: number; size: number; cam: string; onAz: (v: number
 const SideMap: React.FC<{ el: number; onEl: (v: number) => void }> = ({ el, onEl }) => {
   const ref = useRef<SVGSVGElement>(null);
   const drag = useRef(false);
-  const C = { x: 70, y: 85 };
+  const C = { x: 62, y: 88 };
   const R = 58;
   const e = (el * Math.PI) / 180;
   const lx = C.x + R * Math.cos(e);
@@ -309,7 +350,7 @@ const SideMap: React.FC<{ el: number; onEl: (v: number) => void }> = ({ el, onEl
   const move = (ev: React.PointerEvent) => {
     if (!drag.current || !ref.current) return;
     const bb = ref.current.getBoundingClientRect();
-    const x = ((ev.clientX - bb.left) / bb.width) * 150 - C.x;
+    const x = ((ev.clientX - bb.left) / bb.width) * 170 - C.x;
     const y = C.y - ((ev.clientY - bb.top) / bb.height) * 170;
     let d = (Math.atan2(y, Math.max(1, x)) * 180) / Math.PI;
     d = Math.max(-45, Math.min(85, Math.round(d / 5) * 5));
@@ -318,7 +359,7 @@ const SideMap: React.FC<{ el: number; onEl: (v: number) => void }> = ({ el, onEl
   return (
     <svg
       ref={ref}
-      viewBox="0 0 150 170"
+      viewBox="0 0 170 170"
       className="w-full touch-none select-none cursor-grab active:cursor-grabbing"
       onPointerDown={(ev) => {
         drag.current = true;
@@ -337,7 +378,7 @@ const SideMap: React.FC<{ el: number; onEl: (v: number) => void }> = ({ el, onEl
         if (k.key === 'ArrowDown' || k.key === 'ArrowLeft') onEl(Math.max(-45, el - 5));
       }}
     >
-      <rect x="0" y="0" width="150" height="170" rx="12" fill="#151311" />
+      <rect x="0" y="0" width="170" height="170" rx="12" fill="#151311" />
       <path d={`M${C.x} ${C.y - R} A${R} ${R} 0 0 1 ${C.x + R * Math.cos(-Math.PI / 4)} ${C.y + R * Math.sin(Math.PI / 4)}`} fill="none" stroke="#57534e" strokeDasharray="3 4" />
       <line x1={C.x} y1={C.y} x2={C.x + R + 8} y2={C.y} stroke="#44403c" strokeDasharray="2 3" />
       {/* head in profile, facing the camera side */}
@@ -357,7 +398,9 @@ const SideMap: React.FC<{ el: number; onEl: (v: number) => void }> = ({ el, onEl
 
 /* ───────────── component ───────────── */
 
-export const LightStudio: React.FC = () => {
+export type StudioProps = { init?: { az: number; el: number; size: number }; title?: { el: string; en: string }; sub?: { el: string; en: string }; goals?: number[] };
+
+export const LightStudio: React.FC<StudioProps> = ({ init, title, sub, goals: goalSet }) => {
   const { lang } = useLanguage();
   const L = lang === 'en' ? 'en' : 'el';
   const T = TXT[L];
@@ -365,9 +408,34 @@ export const LightStudio: React.FC = () => {
   const S = useRef<Scene | null>(null);
   const [ready, setReady] = useState(false);
   const [noGL, setNoGL] = useState(false);
-  const [az, setAz] = useState(45);
-  const [el, setEl] = useState(35);
-  const [size, setSize] = useState(1);
+  const [az, setAz] = useState(init?.az ?? 45);
+  const [el, setEl] = useState(init?.el ?? 35);
+  const [size, setSize] = useState(init?.size ?? 1);
+  const order = goalSet ?? GOALS.map((_, i) => i);
+  const [gi, setGi] = useState(0);
+  const goal = order[gi % order.length];
+  const setGoal = (g: number) => setGi(Math.max(0, order.indexOf(g)));
+  const [won, setWon] = useState<boolean[]>(() => GOALS.map(() => false));
+  const nextGoal = () => setGi((i) => (i + 1) % order.length);
+  const tween = useRef(0);
+  const glide = (toAz: number, toEl: number) => {
+    cancelAnimationFrame(tween.current);
+    const a0 = az;
+    const e0 = el;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const u = Math.min(1, (now - t0) / 450);
+      const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      setAz(Math.round(a0 + (toAz - a0) * k));
+      setEl(Math.round(e0 + (toEl - e0) * k));
+      if (u < 1) tween.current = requestAnimationFrame(step);
+    };
+    tween.current = requestAnimationFrame(step);
+  };
+  const solved = GOALS[goal](az, el, size);
+  useEffect(() => {
+    if (solved && !won[goal]) setWon((w) => w.map((v, i) => (i === goal ? true : v)));
+  }, [solved, goal, won]);
 
   const draw = useCallback(() => {
     const s = S.current;
@@ -421,15 +489,14 @@ export const LightStudio: React.FC = () => {
 
   return (
     <section className="rounded-2xl border border-stone-800 bg-stone-950 p-4 sm:p-5">
-      <h5 className="font-display font-bold text-lg text-stone-100">{T.title}</h5>
-      <p className="text-sm text-stone-400 mt-1">{T.sub}</p>
+      <h5 className="font-display font-bold text-lg text-stone-100">{title?.[L] ?? T.title}</h5>
+      <p className="text-sm text-stone-400 mt-1">{sub?.[L] ?? T.sub}</p>
       <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={T.presets}>
         {PRESETS.map((p) => (
           <button
             key={p.k}
             onClick={() => {
-              setAz(p.az);
-              setEl(p.el);
+              glide(p.az, p.el);
               setSize(p.size);
             }}
             className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${isPreset(p) ? 'bg-amber-600 border-amber-600 text-white' : 'border-stone-700 text-stone-300 hover:border-amber-500'}`}
@@ -438,7 +505,7 @@ export const LightStudio: React.FC = () => {
           </button>
         ))}
       </div>
-      <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-start">
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] items-start">
         <div className="relative rounded-xl overflow-hidden bg-black aspect-[4/5]">
           {noGL ? (
             <PlasterHead az={az} el={el} size={size} label={d.name} />
@@ -450,7 +517,7 @@ export const LightStudio: React.FC = () => {
           <span className="absolute right-3 top-3 px-2 py-1 rounded-md bg-black/55 text-white/80 text-[11px] font-mono">{T.deg(az, el)}</span>
         </div>
         <div className="space-y-4">
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-3">
+          <div className="grid grid-cols-2 gap-3 items-end">
             <div>
               <p className="text-[10px] uppercase tracking-[0.12em] text-stone-500 mb-1">{T.top}</p>
               <TopMap az={az} size={size} cam={T.cam} onAz={setAz} />
@@ -474,6 +541,27 @@ export const LightStudio: React.FC = () => {
           <div className="rounded-xl bg-stone-900 border border-stone-800 p-3">
             <p className="text-[10px] uppercase tracking-[0.12em] text-amber-500">{T.look}</p>
             <p className="text-sm text-stone-200 leading-relaxed mt-1">{d.look}</p>
+          </div>
+          <div className={`rounded-xl border p-3 transition-colors ${solved ? 'border-emerald-500 bg-emerald-500/10' : 'border-amber-500/60 bg-amber-500/5'}`}>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[10px] uppercase tracking-[0.12em] text-amber-500">🎯 {T.goal}</p>
+              <span className="flex gap-1" aria-label={T.score(order.filter((i) => won[i]).length, order.length)}>
+                {order.map((i) => ({ w: won[i], i })).map(({ w, i }) => (
+                  <button key={i} onClick={() => setGoal(i)} className={`w-2.5 h-2.5 rounded-full ${w ? 'bg-emerald-500' : i === goal ? 'bg-amber-500' : 'bg-stone-700'}`} aria-label={String(i + 1)} />
+                ))}
+              </span>
+            </div>
+            <p className="text-sm font-semibold text-stone-100 mt-1">{T.goals[goal]}</p>
+            {solved ? (
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-emerald-500">✓ {T.done}</span>
+                <button onClick={nextGoal} className="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-sm font-semibold">
+                  {T.next} →
+                </button>
+              </div>
+            ) : (
+              <p className="text-xs text-stone-400 mt-1">{T.hint}</p>
+            )}
           </div>
         </div>
       </div>

@@ -12,6 +12,12 @@ import { getRich } from './data';
 import { EXAMPLES } from '../school/examples-data';
 import { ExamplesScreen } from '../school/Examples';
 import { LightGuide } from '../school/LightGuide';
+import { SIM } from '../school/sim/lessons';
+import { LABS } from '../school/labs';
+import { PhotoLab } from '../school/PhotoLab';
+import { STUDIOS } from '../school/studios';
+const LightStudio = React.lazy(() => import('../school/LightStudio'));
+const CameraSim = React.lazy(() => import('../school/sim/CameraSim'));
 import { HookScreen, PredictScreen, DepthScreen, PairScreen, MissionScreen } from './Learn';
 
 const capFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -120,7 +126,27 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
     let widgetShown = false;
     lesson.body.forEach((p, i) => {
       let visual: React.ReactNode = null;
-      if (i === 0 && lesson.id === 'exp-light') visual = <LightGuide />;
+      if (i === 0 && lesson.id === 'exp-light') {
+        visual = <LightGuide />;
+        widgetShown = true; // the studio replaces the old light-direction widget
+      } else if (i === 0 && STUDIOS[lesson.id])
+        visual = (
+          <React.Suspense fallback={<div className="h-80 rounded-2xl bg-stone-900 animate-pulse" />}>
+            <LightStudio {...STUDIOS[lesson.id]} />
+          </React.Suspense>
+        );
+      else if (i === 0 && LABS[lesson.id]) {
+        visual = <PhotoLab lab={LABS[lesson.id]} />;
+        widgetShown = true;
+      }
+      else if (i === 0 && SIM[lesson.id]) {
+        visual = (
+          <React.Suspense fallback={<div className="aspect-[3/2] rounded-2xl bg-stone-900 animate-pulse" />}>
+            <CameraSim config={SIM[lesson.id]} />
+          </React.Suspense>
+        );
+        widgetShown = true; // the simulator replaces the old widget
+      }
       else if (i === 0 && hasDiagram)
         visual = (
           <div className="keep-dark rounded-2xl bg-stone-950 border border-stone-800 p-3">
