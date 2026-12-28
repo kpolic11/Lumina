@@ -23,6 +23,33 @@ import { getRich } from './lab/rich/data';
 import { DailyReview, SkillMap, useCards, enrollLesson } from './lab/rich/Review';
 
 const STORE = 'lumina.lab.learned';
+
+const PARTS = {
+  el: [
+    ['Ξεκίνα εδώ', 'Βρες το επίπεδό σου και κάνε τη σημερινή επανάληψη.'],
+    ['Το πρόγραμμα', 'Τέσσερα επίπεδα, κάθε ένα με τις ενότητές του.'],
+    ['Η ενότητα', 'Τα μαθήματα της ενότητας που διάλεξες, ένα-ένα.'],
+    ['Τέλος επιπέδου', 'Το τελικό project και τι πρέπει να μπορείς.'],
+  ],
+  en: [
+    ['Start here', 'Find your level and do today’s review.'],
+    ['The programme', 'Four levels, each with its modules.'],
+    ['The module', 'The lessons of the module you chose, one by one.'],
+    ['End of level', 'The final project and what you should be able to do.'],
+  ],
+} as const;
+
+/** A numbered part of the School page: number, title, one-line hint, a strong rule above. */
+const Part: React.FC<{ id: string; n: number; title: string; hint: string; children: React.ReactNode; className?: string }> = ({ id, n, title, hint, children, className = '' }) => (
+  <section id={id} className={`scroll-mt-24 mt-14 first:mt-6 ${className}`}>
+    <header className="border-t-2 border-stone-100 pt-3 mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <span className="font-mono text-sm font-semibold text-amber-400 tabular-nums">{String(n).padStart(2, '0')}</span>
+      <h3 className="text-xl sm:text-2xl font-display font-bold text-stone-100">{title}</h3>
+      <p className="text-sm text-stone-500">{hint}</p>
+    </header>
+    {children}
+  </section>
+);
 const STORE_CANDO = 'lumina.lab.cando';
 const capFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -81,6 +108,7 @@ interface LearningLabProps {
 export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, onOpenSimulator, onOpenComposition }) => {
   const { ui, content, lang } = useLanguage();
   const L = ui.lab;
+  const P = PARTS[lang === 'en' ? 'en' : 'el'];
   const S = ui.school;
   const enc = useMemo(() => getEncyclopedia(lang), [lang]);
   const modules = content.modules;
@@ -188,6 +216,16 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
 
   return (
     <div className="pt-2">
+      <nav aria-label="School" className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {P.map(([t], i) => (
+          <a key={i} href={`#school-part-${i + 1}`} onClick={(e) => { e.preventDefault(); document.getElementById(`school-part-${i + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="text-stone-400 hover:text-stone-100">
+            <span className="font-mono text-amber-400 mr-1.5">{String(i + 1).padStart(2, '0')}</span>
+            {t}
+          </a>
+        ))}
+      </nav>
+      <Part id="school-part-1" className="!mt-8" n={1} title={P[0][0]} hint={P[0][1]}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
       <PlacementTest
         levelName={(lv) => content.levels[lv].name}
         moduleTitle={(id) => modById[id]?.title}
@@ -197,12 +235,14 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
         }}
         onGoModule={(id) => modById[id] && openModule(id, true)}
       />
-      <div className="mt-6">
-        <DailyReview />
+      <DailyReview />
       </div>
+      </Part>
 
+      <Part id="school-part-2" n={2} title={P[1][0]} hint={P[1][1]}>
+      <div className="rounded-2xl bg-stone-900 border border-stone-800 p-4 sm:p-6">
       {/* Levels: tabs */}
-      <div className="mt-8 border-b border-stone-800 flex overflow-x-auto" role="tablist">
+      <div className="border-b border-stone-800 flex overflow-x-auto" role="tablist">
         {([1, 2, 3, 4] as const).map((lv) => {
           const [d, t] = levelCount(lv);
           const active = lv === level;
@@ -255,8 +295,12 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
         </div>
         <SkillMap modules={levelMods} learned={learned} onOpen={(id) => openModule(id as LessonModule)} current={track} />
       </div>
+      </div>
+      </Part>
 
-      <div className="mt-10 space-y-3 max-w-3xl">
+      <Part id="school-part-3" n={3} title={P[2][0]} hint={P[2][1]}>
+      <div className="space-y-3 max-w-3xl">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{S.level(level)} · {content.levels[level].name}</p>
         <h3 className="text-2xl sm:text-3xl font-display font-bold text-stone-100">{mod.title}</h3>
         <p className="text-base text-stone-300">{mod.desc}</p>
         {mod.requires && mod.requires.filter((r) => modById[r]).length > 0 && (
@@ -313,7 +357,7 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
         )}
       </div>
 
-      <div className="mt-8 pt-8 border-t border-stone-800 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+      <div className="mt-6 rounded-2xl border border-stone-800 bg-stone-900 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
         {/* Lesson list */}
         <aside className="min-w-0">
           <div className="flex items-center justify-between text-xs text-stone-400 mb-2">
@@ -328,7 +372,7 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
                 <button
                   onClick={() => go(i)}
                   className={`w-full text-left px-3 py-2 text-[13px] flex items-center gap-2.5 transition-colors whitespace-nowrap lg:whitespace-normal border-b-2 lg:border-b-0 lg:border-l-2 ${
-                    i === idx ? 'border-amber-400 text-stone-100 font-semibold bg-stone-900' : 'border-transparent text-stone-400 hover:text-stone-100'
+                    i === idx ? 'border-amber-400 text-stone-100 font-semibold bg-stone-950' : 'border-transparent text-stone-400 hover:text-stone-100'
                   }`}
                 >
                   {learned[l.id] ? <CheckCircle2 className="w-3.5 h-3.5 text-stone-300 shrink-0" /> : <Circle className="w-3.5 h-3.5 text-stone-600 shrink-0" />}
@@ -432,8 +476,11 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
         </article>
       </div>
 
+      </Part>
+
       {/* Level project & self-check */}
-      <div className="mt-14 pt-8 border-t border-stone-800 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <Part id="school-part-4" n={4} title={P[3][0]} hint={P[3][1]}>
+      <div className="rounded-2xl bg-stone-900 border border-stone-800 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div>
           <p className="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
             <Trophy className="w-4 h-4" />
@@ -471,6 +518,7 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
           </ul>
         </div>
       </div>
+      </Part>
     </div>
   );
 };
