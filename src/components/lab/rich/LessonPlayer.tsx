@@ -11,6 +11,7 @@ import { useRichStrings } from './strings';
 import { getRich } from './data';
 import { EXAMPLES } from '../school/examples-data';
 import { ExamplesScreen } from '../school/Examples';
+import { LightGuide } from '../school/LightGuide';
 import { HookScreen, PredictScreen, DepthScreen, PairScreen, MissionScreen } from './Learn';
 
 const capFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -119,7 +120,8 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
     let widgetShown = false;
     lesson.body.forEach((p, i) => {
       let visual: React.ReactNode = null;
-      if (i === 0 && hasDiagram)
+      if (i === 0 && lesson.id === 'exp-light') visual = <LightGuide />;
+      else if (i === 0 && hasDiagram)
         visual = (
           <div className="keep-dark rounded-2xl bg-stone-950 border border-stone-800 p-3">
             <LessonDiagram id={lesson.id} labels={lesson.diagramLabels} />
