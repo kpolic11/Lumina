@@ -18,14 +18,15 @@ export const Navbar: React.FC<NavbarProps> = ({ page, canListen = false, onPlayT
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => setMenuOpen(false), [page]);
 
-  const items: { id: PageId; label: string; icon: React.FC<{ className?: string }> }[] = [
+  // learn → practise → look things up → meet people
+  const items: { id: PageId; label: string; icon: React.FC<{ className?: string }>; sep?: boolean }[] = [
     { id: 'school', label: ui.site.school, icon: GraduationCap },
-    { id: 'history', label: ui.site.history, icon: BookOpen },
-    { id: 'encyclopedia', label: ui.site.encyclopedia, icon: Library },
-    { id: 'timelines', label: ui.site.timelines, icon: Clock },
     { id: 'tools', label: ui.site.tools, icon: Sliders },
     { id: 'quiz', label: ui.site.quiz, icon: HelpCircle },
-    { id: 'community', label: ui.site.community, icon: Users },
+    { id: 'history', label: ui.site.history, icon: BookOpen, sep: true },
+    { id: 'encyclopedia', label: ui.site.encyclopedia, icon: Library },
+    { id: 'timelines', label: ui.site.timelines, icon: Clock },
+    { id: 'community', label: ui.site.community, icon: Users, sep: true },
   ];
 
   const linkClass = (active: boolean) =>
@@ -41,14 +42,17 @@ export const Navbar: React.FC<NavbarProps> = ({ page, canListen = false, onPlayT
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400 group-hover:scale-125 transition-transform" aria-hidden="true" />
             Lumina
           </span>
-          <span className="hidden sm:block text-xs text-stone-400">{ui.brandTagline}</span>
+          <span className="hidden sm:block lg:hidden xl:block text-xs text-stone-400">{ui.brandTagline}</span>
         </a>
 
         <nav className="hidden lg:flex items-center gap-0.5 text-sm font-medium">
-          {items.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={href(id)} className={linkClass(page === id)} aria-current={page === id ? 'page' : undefined}>
-              {label}
-            </a>
+          {items.map(({ id, label, sep }) => (
+            <React.Fragment key={id}>
+              {sep && <span className="mx-1.5 h-4 w-px bg-stone-700" aria-hidden="true" />}
+              <a href={href(id)} className={linkClass(page === id)} aria-current={page === id ? 'page' : undefined}>
+                {label}
+              </a>
+            </React.Fragment>
           ))}
         </nav>
 
