@@ -345,7 +345,7 @@ export const CameraSim: React.FC<{ config: SimConfig }> = ({ config }) => {
       <p className="text-sm text-stone-400 mt-1">{config.intro?.[lang === 'en' ? 'en' : 'el'] ?? S.intro}</p>
       <div className="mt-4 relative rounded-xl overflow-hidden bg-black aspect-[3/2]">
         {!noGL && <canvas ref={canvas} className="absolute inset-0 w-full h-full" />}
-        {!ready && <div className="absolute inset-0 flex items-center justify-center text-sm text-white/70">{noGL ? 'WebGL' : S.loading}</div>}
+        {!ready && <div className="absolute inset-0 flex items-center justify-center text-sm text-white/70">{noGL ? (lang === 'en' ? 'This 3D view needs WebGL, which this browser has turned off.' : 'Η 3D εικόνα χρειάζεται WebGL, που είναι κλειστό σε αυτόν τον browser.') : S.loading}</div>}
         <div className="absolute left-0 right-0 bottom-0 px-3 py-1.5 bg-black/60 text-white font-mono text-xs sm:text-sm flex flex-wrap gap-x-4 gap-y-0.5">
           <span>f/{shown.N}</span>
           <span>{fmtT(shown.t)}</span>
