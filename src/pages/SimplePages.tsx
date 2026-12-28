@@ -16,15 +16,17 @@ export const SchoolPage: React.FC<{ moduleId?: string; lessonId?: string }> = ({
   const { ui } = useLanguage();
   return (
     <div>
-      <PageHeader kicker={ui.site.school} title={ui.pages.school.title} desc={ui.pages.school.desc} icon={<GraduationCap className="w-4 h-4" />} />
+      {!moduleId && <PageHeader kicker={ui.site.school} title={ui.pages.school.title} desc={ui.pages.school.desc} icon={<GraduationCap className="w-4 h-4" />} />}
       <LearningLab moduleId={moduleId} lessonId={lessonId} onOpenSimulator={() => navigate(href('tools', 'exposure'))} onOpenComposition={() => navigate(href('tools', 'composition'))} />
-      <div className="mt-16">
+      {!moduleId && (
+      <div className="mt-20">
         <MasterclassTips
           onOpenSimulator={() => navigate(href('tools', 'exposure'))}
           onOpenComposition={() => navigate(href('tools', 'composition'))}
           onOpenLab={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         />
       </div>
+      )}
     </div>
   );
 };

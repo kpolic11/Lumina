@@ -38,7 +38,7 @@ export function enrollLesson(cards: Record<string, CardRef>, lessonId: string) {
   enroll(cardIdsOf(cards, lessonId));
 }
 
-function useDeck(): Deck {
+export function useDeck(): Deck {
   const [d, setD] = useState<Deck>(readDeck);
   useEffect(() => {
     const on = () => setD(readDeck());
