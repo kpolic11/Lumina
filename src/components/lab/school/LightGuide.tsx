@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
+const LightStudio = lazy(() => import('./LightStudio'));
 import { useLanguage } from '../../../i18n/LanguageContext';
 import { exampleUrl } from './Examples';
 
@@ -148,6 +149,9 @@ export const LightGuide: React.FC = () => {
           ))}
         </div>
       </section>
+      <Suspense fallback={<div className="h-64 rounded-2xl bg-stone-900 animate-pulse" />}>
+        <LightStudio />
+      </Suspense>
       {big && (
         <div className="fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-4" onClick={() => setBig(null)} role="dialog" aria-modal="true">
           <img src={exampleUrl(big)} alt="" className="max-w-full max-h-full object-contain" />
