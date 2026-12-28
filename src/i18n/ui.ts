@@ -179,8 +179,8 @@ const el = {
     school: { title: 'Σχολή Φωτογραφίας', desc: 'Πρόγραμμα σπουδών σε τέσσερα επίπεδα, από το πρώτο κλικ ως το επαγγελματικό: τεχνική, βλέμμα και πρακτική, με διαδραστικά παραδείγματα, προκλήσεις και project σε κάθε επίπεδο.' },
     encyclopedia: { title: 'Εγκυκλοπαίδεια', desc: 'Οι φωτογράφοι, τα κινήματα και τα είδη που διαμόρφωσαν την τέχνη της φωτογραφίας.' },
     timelines: { title: 'Χρονολόγια', desc: 'Διακόσια χρόνια φωτογραφίας από τέσσερις οπτικές: τα σημαντικότερα, οι εφευρέσεις, η τέχνη και η κοινωνία.' },
-    tools: { title: 'Εργαλεία', desc: 'Διαδραστικοί προσομοιωτές για να πειραματιστείς χωρίς μηχανή: τρίγωνο έκθεσης, σύνθεση και κάδρο.' },
-    quiz: { title: 'Κουίζ', desc: 'Έλεγξε τι θυμάσαι από την ιστορία και την τεχνική.' },
+    tools: { title: 'Εργαλεία', desc: 'Προσομοιωτές για να πειραματιστείς χωρίς μηχανή, εργαστήρια σύνθεσης πάνω σε πραγματικές φωτογραφίες και υπολογιστές για όταν βγαίνεις να φωτογραφίσεις.' },
+    quiz: { title: 'Κουίζ και εξετάσεις', desc: 'Γρήγορα τεστ, εξετάσεις επιπέδου με δίπλωμα, ιστορία, «επιβίωση» και επανάληψη των λαθών σου. Όλα μένουν σε αυτή τη συσκευή.' },
     community: { title: 'Φωτογραφική κοινότητα', desc: 'Λέσχες, ομάδες, σύλλογοι, μουσεία, αρχεία και περιοδικά φωτογραφίας σε όλη την Ελλάδα, ανά Περιφέρεια. Βρες ανθρώπους κοντά σου για να φωτογραφίζετε μαζί.' },
   },
   home: {
@@ -739,8 +739,8 @@ const en: UIStrings = {
     school: { title: 'Photography School', desc: 'A curriculum in four levels, from the first click to professional work: technique, seeing and practice, with interactive examples, challenges and a project at every level.' },
     encyclopedia: { title: 'Encyclopedia', desc: 'The photographers, movements and genres that shaped the art of photography.' },
     timelines: { title: 'Timelines', desc: 'Two hundred years of photography from four angles: the essentials, inventions, art and society.' },
-    tools: { title: 'Tools', desc: 'Interactive simulators to experiment without a camera: exposure triangle, composition and framing.' },
-    quiz: { title: 'Quiz', desc: 'Check what you remember about history and technique.' },
+    tools: { title: 'Tools', desc: 'Simulators to experiment without a camera, composition labs on real photographs and calculators for when you go out to shoot.' },
+    quiz: { title: 'Quizzes and exams', desc: 'Quick tests, level exams with a diploma, history, “survival” and a review of your mistakes. Everything stays on this device.' },
     community: { title: 'Photography community', desc: 'Clubs, groups, associations, museums, archives and photography magazines across Greece, by region. Find people near you to photograph with.' },
   },
   home: {

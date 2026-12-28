@@ -35,25 +35,8 @@ export type SimState = {
 
 export const SUBJECT_Z = -4; // the plaster head stands 4 m from the camera position (camZ = 0)
 
-/** Kelvin → linear RGB (Tanner Helland's fit, then to linear). */
-export function kelvin(k: number): [number, number, number] {
-  const t = k / 100;
-  let r: number, g: number, b: number;
-  if (t <= 66) {
-    r = 255;
-    g = 99.4708025861 * Math.log(t) - 161.1195681661;
-    b = t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
-  } else {
-    r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
-    g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
-    b = 255;
-  }
-  const lin = (v: number) => {
-    const c = Math.min(255, Math.max(0, v)) / 255;
-    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-  };
-  return [lin(r), lin(g), lin(b)];
-}
+import { kelvin } from './kelvin';
+export { kelvin };
 
 const lum = (c: [number, number, number]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 function tint(k: number): THREE.Color {

@@ -7,10 +7,9 @@ import { href, navigate } from '../router';
 import { PageHeader } from './PageHeader';
 import { LearningLab } from '../components/LearningLab';
 import { MasterclassTips } from '../components/MasterclassTips';
-import { ExposureSimulator } from '../components/ExposureSimulator';
-import { CompositionTool } from '../components/CompositionTool';
+import { ToolsHub } from '../components/tools/ToolsHub';
 import { Timelines } from '../components/Timelines';
-import { QuizReview } from '../components/QuizReview';
+import { QuizCenter } from '../components/quiz/QuizCenter';
 
 export const SchoolPage: React.FC<{ moduleId?: string; lessonId?: string }> = ({ moduleId, lessonId }) => {
   const { ui } = useLanguage();
@@ -33,18 +32,10 @@ export const SchoolPage: React.FC<{ moduleId?: string; lessonId?: string }> = ({
 
 export const ToolsPage: React.FC<{ tool?: string }> = ({ tool }) => {
   const { ui } = useLanguage();
-  React.useEffect(() => {
-    if (tool) requestAnimationFrame(() => document.getElementById(`tool-${tool}`)?.scrollIntoView({ block: 'start' }));
-  }, [tool]);
   return (
     <div>
-      <PageHeader kicker={ui.site.tools} title={ui.pages.tools.title} desc={ui.pages.tools.desc} icon={<Sliders className="w-4 h-4" />} />
-      <section id="tool-exposure" className="scroll-mt-24">
-        <ExposureSimulator />
-      </section>
-      <section id="tool-composition" className="mt-16 scroll-mt-24">
-        <CompositionTool />
-      </section>
+      {!tool && <PageHeader kicker={ui.site.tools} title={ui.pages.tools.title} desc={ui.pages.tools.desc} icon={<Sliders className="w-4 h-4" />} />}
+      <ToolsHub tool={tool} />
     </div>
   );
 };
@@ -62,9 +53,9 @@ export const TimelinesPage: React.FC<{ tab?: string }> = ({ tab }) => {
 export const QuizPage: React.FC = () => {
   const { ui } = useLanguage();
   return (
-    <div className="max-w-3xl mx-auto">
+    <div>
       <PageHeader kicker={ui.site.quiz} title={ui.pages.quiz.title} desc={ui.pages.quiz.desc} icon={<HelpCircle className="w-4 h-4" />} />
-      <QuizReview />
+      <QuizCenter />
     </div>
   );
 };
