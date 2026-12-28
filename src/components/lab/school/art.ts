@@ -1,6 +1,23 @@
 import type { Photo } from '../rich/types';
 import { PH } from '../rich/photos';
 import { photoUrl } from '../rich/PhotoWalk';
+import { exampleUrl } from './Examples';
+
+/** Pictures from Kostas's lesson presentations (free licences), where one fits the module. */
+const LOCAL: Record<string, string> = {
+  light: '06_p01_5.jpg',
+  exposure: '11_p01_5.jpg',
+  'comp-basics': '01_p01_4.jpg',
+  'eye-1': '03_p38_598.jpg',
+  metering: '11_p32_496.jpg',
+  'comp-advanced': '03_p01_4.jpg',
+  'color-theory': '13_p01_4.jpg',
+  'eye-2': '15_p01_5.jpg',
+  'workshop-1': '19_p01_5.jpg',
+  'color-mgmt': '17_p01_5.jpg',
+  'eye-3': '08_p39_597.jpg',
+  'eye-4': '06_p36_690.jpg',
+};
 
 /** One picture per module, so the School can be browsed by eye. Free Unsplash photos (credit kept in PH). */
 const ART: Record<string, Photo> = {
@@ -36,4 +53,4 @@ const ART: Record<string, Photo> = {
 };
 
 export const moduleArt = (id: string): Photo => ART[id] ?? PH.sidelight2;
-export const moduleImg = (id: string, w = 800) => photoUrl(moduleArt(id), w);
+export const moduleImg = (id: string, w = 800) => (LOCAL[id] ? exampleUrl(LOCAL[id]) : photoUrl(moduleArt(id), w));

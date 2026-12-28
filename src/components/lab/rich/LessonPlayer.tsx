@@ -9,6 +9,8 @@ import { PlayView } from './Plays';
 import { TestCard } from './Tests';
 import { useRichStrings } from './strings';
 import { getRich } from './data';
+import { EXAMPLES } from '../school/examples-data';
+import { ExamplesScreen } from '../school/Examples';
 import { HookScreen, PredictScreen, DepthScreen, PairScreen, MissionScreen } from './Learn';
 
 const capFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -140,6 +142,9 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
     });
     // 3 · see it in real photographs
     walks.forEach((w, i) => out.push({ key: 'walk' + i, kind: 'photo', node: <PhotoWalk walk={w} /> }));
+    // 3b · real photographs from the presentations, four per screen
+    const ex = EXAMPLES[lesson.id] ?? [];
+    for (let i = 0; i < ex.length; i += 4) out.push({ key: 'ex' + i, kind: 'photo', node: <ExamplesScreen items={ex.slice(i, i + 4)} all={ex} offset={i} /> });
     // 4 · try it with your own hands
     plays.forEach((pl, i) => out.push({ key: 'play' + i, kind: 'try', node: <PlayView play={pl} /> }));
     if (Widget && !widgetShown) out.push({ key: 'widget', kind: 'try', node: <Widget lessonId={lesson.id} /> });
