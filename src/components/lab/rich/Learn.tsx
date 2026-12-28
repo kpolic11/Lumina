@@ -15,7 +15,7 @@ const Kicker: React.FC<{ icon: React.ReactNode; children: React.ReactNode }> = (
 export const HookScreen: React.FC<{ hook: Hook }> = ({ hook }) => {
   const T = useRichStrings();
   return (
-    <div className="archive grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-5 items-start">
+    <div className={`archive ${hook.img ? 'grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-5 items-start' : 'max-w-2xl'}`}>
       {hook.img && (
         <figure className="bg-stone-900 border border-stone-800 p-2">
           <img src={hook.img} alt={hook.imgAlt ?? hook.title} className="w-full max-h-[52vh] object-contain bg-stone-950" loading="lazy" />
