@@ -54,7 +54,64 @@ export type Test =
   | { kind: 'order'; q: string; items: string[]; why: string; /** labels for the two ends */ ends?: [string, string] }
   | { kind: 'match'; q: string; pairs: [string, string][]; why: string };
 
+/** How a demo photo is altered to show a mistake (always labelled «Simulation»). */
+export type Fx = 'none' | 'shake' | 'motion' | 'over' | 'under' | 'noise' | 'tilt' | 'soft' | 'warm' | 'cool';
+
+/** One side of a mistake / fix pair. */
+export interface PairSide {
+  label: string;
+  /** settings line, e.g. «1/15 s · f/8 · ISO 100» */
+  settings?: string;
+  fx?: Fx;
+}
+
+/** The same picture with the mistake and with the fix, side by side. */
+export interface MistakeFix {
+  photo: Photo;
+  title: string;
+  mistake: PairSide;
+  fix: PairSide;
+  why: string;
+}
+
+/** «See»: the moment in history the lesson comes from. */
+export interface Hook {
+  year: string;
+  title: string;
+  text: string;
+  /** a public-domain image URL (Wikimedia) */
+  img?: string;
+  imgAlt?: string;
+  credit?: string;
+}
+
+/** «Guess»: an ungraded prediction before any theory. */
+export interface Predict {
+  q: string;
+  options: string[];
+  answer: number;
+  /** shown after the guess, right or wrong */
+  reveal: string;
+}
+
+/** «Go out»: a mission with a self-check list (nothing is uploaded anywhere). */
+export interface Mission {
+  title: string;
+  phone: string;
+  camera: string;
+  /** each check: what to look for, and what to do if it is not there */
+  checks: [string, string][];
+}
+
 export interface RichLesson {
+  hook?: Hook;
+  predict?: Predict;
+  /** «Why it works» — a second level of explanation */
+  why?: string[];
+  /** «For advanced readers» — a third level */
+  advanced?: string[];
+  pairs?: MistakeFix[];
+  mission?: Mission;
   walks?: PhotoWalk[];
   plays?: Play[];
   tests?: Test[];

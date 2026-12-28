@@ -9,6 +9,7 @@ import { PlayView } from './Plays';
 import { TestCard } from './Tests';
 import { useRichStrings } from './strings';
 import { getRich } from './data';
+import { HookScreen, PredictScreen, DepthScreen, PairScreen, MissionScreen } from './Learn';
 
 const capFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const MODE_KEY = 'lumina.lab.onepage';
@@ -68,6 +69,8 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
     const plays = rich.plays ?? [];
     const tests = rich.tests ?? [];
     const hasDiagram = HAS_DIAGRAM.has(lesson.id);
+    // 0 · See: a moment in history
+    if (rich.hook) out.push({ key: 'hook', kind: 'photo', node: <HookScreen hook={rich.hook} /> });
     // 1 · opening
     out.push({
       key: 'intro',
@@ -108,6 +111,8 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
         </div>
       ),
     });
+    // 1b · Guess before you are told
+    if (rich.predict) out.push({ key: 'predict', kind: 'try', node: <PredictScreen id={lesson.id} p={rich.predict} /> });
     // 2 · one idea per screen
     let widgetShown = false;
     lesson.body.forEach((p, i) => {
@@ -138,6 +143,11 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
     // 4 · try it with your own hands
     plays.forEach((pl, i) => out.push({ key: 'play' + i, kind: 'try', node: <PlayView play={pl} /> }));
     if (Widget && !widgetShown) out.push({ key: 'widget', kind: 'try', node: <Widget lessonId={lesson.id} /> });
+    // 4b · mistake and fix, side by side
+    (rich.pairs ?? []).forEach((pr, i) => out.push({ key: 'pair' + i, kind: 'photo', node: <PairScreen pair={pr} /> }));
+    // 4c · why, in depth
+    if ((rich.why?.length ?? 0) > 0 || (rich.advanced?.length ?? 0) > 0)
+      out.push({ key: 'depth', kind: 'read', node: <DepthScreen why={rich.why} advanced={rich.advanced} /> });
     // 5 · rules of thumb & mistakes
     if ((lesson.bullets?.length ?? 0) > 0 || (lesson.mistakes?.length ?? 0) > 0)
       out.push({
@@ -202,6 +212,8 @@ export const LessonPlayer: React.FC<Props> = ({ lesson, Widget, extras }) => {
     tests.forEach((t, i) => out.push({ key: 'test' + i, kind: 'test', node: <TestCard t={t} n={tests.length > 1 ? i + 1 : undefined} /> }));
     if (lesson.check && lesson.check.length > 0)
       out.push({ key: 'check', kind: 'test', node: <QuizReview key={lesson.id} questions={lesson.check} title={S.check} compact /> });
+    // 9 · Go out: a mission with a self-check
+    if (rich.mission) out.push({ key: 'mission', kind: 'key', node: <MissionScreen id={lesson.id} m={rich.mission} /> });
     return out;
   }, [lesson, rich, Widget, phone, extras, S, L, T]);
 

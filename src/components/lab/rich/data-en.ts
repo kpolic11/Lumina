@@ -1,5 +1,6 @@
 import type { RichPack } from './types';
 import { PH } from './photos';
+import { MEDIA } from '../../../data/media';
 
 /** Rich content (photos, interactives, tests) — English. Pilot: the «Exposure» module. */
 export const RICH_EN: RichPack = {
@@ -136,6 +137,57 @@ export const RICH_EN: RichPack = {
       ],
     },
     'exp-shutter': {
+      hook: {
+        year: '1878',
+        title: 'The horse that lifted all four feet',
+        text: 'For years people argued whether a galloping horse ever has all four feet off the ground. The eye was too slow to see it. Eadweard Muybridge lined up 12 cameras with shutters open for about 1/1000 of a second. The pictures settled it: yes, for an instant the horse flies. A fast shutter showed something nobody had ever seen.',
+        img: MEDIA.muybridgeGallop.url,
+        imgAlt: 'Muybridge’s galloping horse, animated',
+        credit: MEDIA.muybridgeGallop.credit,
+      },
+      predict: {
+        q: 'You photograph drops falling from a tap. Which shutter speed makes them look like little beads in the air?',
+        options: ['1/30 s', '1/125 s', '1/1000 s', 'It does not matter, the phone does it all'],
+        answer: 2,
+        reveal: 'At 1/1000 s a drop moves only a few millimetres while the shutter is open, so it freezes. At 1/30 s it moves several centimetres and is recorded as a streak.',
+      },
+      why: [
+        'While the shutter is open, the sensor records whatever reaches it. If the subject moves during that time it is recorded in many places at once and blurs. If it barely moves, it comes out sharp.',
+        'So the speed you need depends on how fast the subject crosses the frame, not only how fast it really moves. A plane far away in the sky moves slowly in the frame. A child running past a metre away moves very fast.',
+        'Each time you double the time (1/250 to 1/125) you let in twice the light. That is one stop. If you make the shutter faster, open the aperture or raise ISO so the picture does not get darker.',
+      ],
+      advanced: [
+        'The «1 / focal length» rule was written for 35mm film. On a smaller (APS-C) sensor multiply by the crop factor: with a 50mm lens on APS-C start at 1/80 s. On high-megapixel sensors, use double that to be safe.',
+        'Stabilisation (IS, VR, IBIS) gives 3 to 6 stops against hand shake, not against subject motion. At 1/15 s a building comes out sharp, a walking person does not.',
+        'Most shutters are two curtains. At very fast speeds the second starts before the first finishes, and only a slit travels across. With an electronic shutter the sensor is read line by line, which is why propellers and golf clubs can come out bent (rolling shutter).',
+      ],
+      pairs: [
+        {
+          photo: PH.splash1,
+          title: 'A falling drop',
+          mistake: { label: 'The drop became a streak', settings: '1/30 s · f/8 · ISO 100', fx: 'motion' },
+          fix: { label: 'The drop froze', settings: '1/2000 s · f/2.8 · ISO 800', fx: 'none' },
+          why: 'From 1/30 to 1/2000 is 6 stops less light. We got them back by opening the aperture 3 stops (f/8 → f/2.8) and raising ISO 3 stops (100 → 800).',
+        },
+        {
+          photo: PH.waterfall0,
+          title: 'A waterfall with a slow shutter',
+          mistake: { label: 'Everything shaken, not just the water', settings: '1/8 s · handheld', fx: 'shake' },
+          fix: { label: 'Silky water, sharp rocks', settings: '1/8 s · on a tripod or a rock', fx: 'none' },
+          why: 'The speed was right for the water. The hands were the mistake. When everything in the picture blurs in the same direction, the camera moved, not the subject.',
+        },
+      ],
+      mission: {
+        title: 'Water at two speeds',
+        phone: 'Find running water (a tap, a fountain, a wave). Take one normal photo. Then turn on Live Photo and pick the «Long Exposure» effect (iPhone), or use «Pro» mode with a 1/4 s shutter (Android), with the phone resting on something.',
+        camera: 'S or Tv mode. One photo at 1/1000 s and one at 1/4 s, with the camera on a tripod or resting on something. Leave ISO on auto or correct with the aperture.',
+        checks: [
+          ['In the fast photo the drops look like dots or beads', 'Go faster (1/2000 s) or closer to the water, with more light.'],
+          ['In the slow photo the water looks like silk or mist', 'Go slower (1/2 s or 1 s). If it comes out white, close the aperture or try in the shade.'],
+          ['In the slow photo things that do not move (stones, the tap) are sharp', 'The camera moved. Rest it on something and use the 2-second timer.'],
+          ['Neither photo is too dark or blown out', 'Correct with the aperture, ISO or exposure compensation, not the shutter speed.'],
+        ],
+      },
       walks: [
         {
           photo: PH.splash1,

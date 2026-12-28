@@ -20,6 +20,7 @@ import { useNarration } from '../narration';
 import { LessonPlayer } from './lab/rich/LessonPlayer';
 import { ModuleRecall, ModuleEnd, checksToTests } from './lab/rich/ModuleParts';
 import { getRich } from './lab/rich/data';
+import { DailyReview, SkillMap, useCards, enrollLesson } from './lab/rich/Review';
 
 const STORE = 'lumina.lab.learned';
 const STORE_CANDO = 'lumina.lab.cando';
@@ -105,7 +106,12 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
     }
   }, [moduleId, lessonId, modById]);
 
+  const cards = useCards();
   useEffect(() => writeJSON(STORE, learned), [learned]);
+  // Every finished lesson feeds the review deck (enroll skips cards already in it)
+  useEffect(() => {
+    Object.keys(learned).forEach((id) => learned[id] && enrollLesson(cards, id));
+  }, [learned, cards]);
   useEffect(() => writeJSON(STORE_CANDO, cando), [cando]);
 
   const lesson = lessons[Math.min(idx, lessons.length - 1)];
@@ -191,6 +197,9 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
         }}
         onGoModule={(id) => modById[id] && openModule(id, true)}
       />
+      <div className="mt-6">
+        <DailyReview />
+      </div>
 
       {/* Levels: tabs */}
       <div className="mt-8 border-b border-stone-800 flex overflow-x-auto" role="tablist">
@@ -244,6 +253,7 @@ export const LearningLab: React.FC<LearningLabProps> = ({ moduleId, lessonId, on
             );
           })}
         </div>
+        <SkillMap modules={levelMods} learned={learned} onOpen={(id) => openModule(id as LessonModule)} current={track} />
       </div>
 
       <div className="mt-10 space-y-3 max-w-3xl">
