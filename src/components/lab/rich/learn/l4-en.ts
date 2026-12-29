@@ -16,7 +16,7 @@ export const L4_EN: Learn = {
       ['With the black cloth the shadows got deeper', 'Bring it closer to the face.']),
   },
   'st-three-lights': {
-    hook: hook('1930s', 'Hollywood light', 'Hollywood studio photographers like George Hurrell built a system that has lasted into today’s studios: a key light for shape, fill for the shadows, a back light for the outline. With three lights the subject separates from the background.'),
+    hook: hook('1930s', 'Hollywood light', 'In 1930s Hollywood, George Hurrell «designed» faces with shadows, using a light on a boom arm that he could move freely. The film studios also left us a system we still use: key light for shape, fill for the shadows, back light for the outline. With three lights the subject separates from the background.'),
     predict: guess('What is the job of the rim/hair light?', ['To light the face from the front', 'To separate the subject from the background with a thin bright line', 'To light the background', 'To fill the shadows'], 1, 'From behind and above, it lights the hair and shoulders. A thin line of light «lifts» the subject off a dark background.'),
     why: [
       'Key: the strongest, sets the mood. Fill: weaker, opens the shadows. Rim: behind, separates from the background. Background: optional, for tone or gradient.',
@@ -28,7 +28,7 @@ export const L4_EN: Learn = {
       ['With the rim the subject stands out from the background', 'Put the light further behind the subject, on the side opposite the key.']),
   },
   'st-ratios': {
-    hook: hook('1940s', 'Numbers for mood', 'Mid-20th-century portrait photographers spoke in numbers: «2:1 for a bride, 4:1 for a businessman, 8:1 for an actor in film noir». The lighting ratio is the difference between the lit and the shadow side of the face.'),
+    hook: hook('1940s', 'Numbers for mood', 'Portrait photographers often talk in numbers: a 2:1 ratio gives a soft face, while 8:1 gives a dramatic, dark one. The lighting ratio is the difference between the bright and the dark side of the face.'),
     predict: guess('The lit side of the face is 2 stops brighter than the shadow side. What is the ratio?', ['2:1', '4:1', '8:1', '1:1'], 1, 'Each stop is double. 2 stops = 2 × 2 = 4 times more light. A 4:1 ratio, quite dramatic.'),
     why: [
       '1:1 = flat. 2:1 (1 stop) = gentle, flattering. 3:1 (1.5 stops) = classic portrait. 4:1 (2 stops) = dramatic. 8:1 (3 stops) = very dark, film noir.',
@@ -52,7 +52,7 @@ export const L4_EN: Learn = {
       ['You know the difference between incident and reflected', 'The first measures the light, the second the subject.']),
   },
   'st-modifiers': {
-    hook: hook('1960s', 'The beauty dish', '1960s fashion photographers used a metal dish with a small cap in the centre: the beauty dish. It gives light between hard and soft, with crisp but gentle shadows. Every lighting modifier is a different «brush».'),
+    hook: hook('1960s', 'The beauty dish', 'The beauty dish, a metal bowl with a small cap in the centre, became a classic tool in fashion and beauty photography. It gives light between hard and soft, with clean but gentle shadows. Every light modifier is a different «brush».'),
     predict: guess('You want light on the face only, not the background. What do you add?', ['A bigger softbox', 'A grid (honeycomb) on the light', 'An umbrella', 'Nothing'], 1, 'A grid narrows the beam. Light goes forward, not sideways. The background stays dark.'),
     why: [
       'Softbox: soft, controlled, rectangular catchlight. Umbrella: soft, cheap, spreads everywhere. Beauty dish: medium, crisp but flattering. Grid: narrow beam. Flags: black surfaces that cut light.',
@@ -155,7 +155,7 @@ export const L4_EN: Learn = {
       ['You found an error (focus, a detail) you would have missed on the small screen', 'Zoom to 100% on each shot.']),
   },
   'wf-catalog': {
-    hook: hook('1990s', 'The Magnum archive', 'Agencies like Magnum hold millions of negatives and can find a 1955 photo in minutes, thanks to strict archiving: roll number, date, place, subject. Your digital archive needs the same discipline, or in ten years you will find nothing.'),
+    hook: hook('1990s', 'The Magnum archive', 'Agencies like Magnum have huge archives of negatives, and they can find an old photograph thanks to strict filing: film number, date, place, subject. Your digital archive needs the same discipline, or in ten years you will find nothing.'),
     predict: guess('What is the best way to name photo folders?', ['«Holidays», «Wedding», «Misc»', 'Date first: 2026-12-28_Chios_Harbour', 'Numbers: 1, 2, 3', 'No name needed'], 1, 'A date in YYYY-MM-DD form sorts correctly on any computer, and the subject after it helps you remember.'),
     why: [
       'Structure: Year / YYYY-MM-DD_Subject. Metadata: name, copyright, contact (set them in the camera and on import). Keywords: who, what, where.',
@@ -206,7 +206,7 @@ export const L4_EN: Learn = {
       ['You know that «72 dpi» in the settings means nothing for quality', 'Only the pixel dimensions matter.']),
   },
   'pr-papers': {
-    hook: hook('1850s', 'From albumen to cotton', 'The first photographs were printed on salted paper and then on paper coated with egg white (albumen). Each paper had its own character: matte, glossy, warm, cool. Today cotton inkjet papers last over a century and have a texture like watercolour paper. The paper is part of the photograph.'),
+    hook: hook('1850s', 'From albumen to cotton', 'The first photographs were printed on salted paper and then on paper coated with egg white (albumen). Each paper had its own character: matte, glossy, warm, cool. Today cotton inkjet papers are made to last many decades and have a texture like watercolour paper. The paper is part of the photograph.'),
     predict: guess('You want deep blacks and vivid colours. Which paper do you usually choose?', ['Matte cotton', 'Glossy or satin', 'Copier paper', 'It does not matter'], 1, 'Glossy and satin papers give the deepest black (high Dmax) and more vivid colours. Matte gives a softer, «painterly» feel, with no reflections.'),
     why: [
       'Glossy: deep blacks, vivid colours, reflections. Satin/pearl: a compromise, very popular. Matte: soft, no reflections, good for black and white and art. Cotton (fine art): texture, longevity, precision.',
@@ -304,7 +304,7 @@ export const L4_EN: Learn = {
       ['You know when you need a model release', 'For commercial or advertising use of a recognisable person.']),
   },
   'bz-rights': {
-    hook: hook('1884', 'The photograph of Oscar Wilde', 'Napoleon Sarony photographed Oscar Wilde. A company copied the photo for advertising. Sarony took the case to the US Supreme Court and won in 1884: a photograph is the creative work of the photographer, who chooses light, pose, composition. Since then photographs have been protected as works.'),
+    hook: hook('1884', 'The photograph of Oscar Wilde', 'Napoleon Sarony photographed Oscar Wilde. The Burrow-Giles company made and sold lithographs of the photograph without permission. Sarony went all the way to the US Supreme Court and won in 1884: a photograph is the creative work of the photographer, who chooses light, pose and composition. Since then photographs have been protected as works.'),
     predict: guess('In the EU, when do you get copyright in a photo you took?', ['When you register it somewhere', 'Automatically, the moment you create it', 'When you publish it', 'When you sell it'], 1, 'In the EU copyright arises automatically on creation, without registration. In the US, registration gives extra legal advantages in court.'),
     why: [
       'Rights have two parts: economic (who may use and sell) and moral (being credited, the work not being distorted).',
@@ -318,7 +318,7 @@ export const L4_EN: Learn = {
 
   /* ───── Gear ───── */
   'gr-choose': {
-    hook: hook('1950s', 'One camera, one lens, a lifetime', 'Vivian Maier photographed for decades with a Rolleiflex, never showing her photos to anyone. They were discovered after her death, over 100,000 negatives. She did not need much equipment. She needed a camera she knew perfectly and always had with her.'),
+    hook: hook('1950s', 'One camera, one life', 'Vivian Maier photographed for decades, mostly with a Rolleiflex, showing her pictures to almost no one. More than 100,000 of her negatives were bought at auction in 2007, and her work became known after her death in 2009. She did not need much equipment. She needed a camera she knew perfectly and always had with her.'),
     predict: guess('What matters most when choosing your first «serious» camera?', ['The most megapixels', 'The lenses you will use, the size, and whether you will always have it with you', 'The most expensive one', 'The brand your friends have'], 1, 'The best camera is the one you have with you. And lenses outlast bodies, so the «system» matters more than the model.'),
     why: [
       'Ask: what do I photograph (subject), where (travel, studio, street), how much do I want to carry, which lenses do I need, what can I spend.',
@@ -392,7 +392,7 @@ export const L4_EN: Learn = {
       ['Facing pages «talk» to each other', 'If not, change the order. Look at the pairs.']),
   },
   'pro-critique': {
-    hook: hook('1930s', 'The Bauhaus workshop', 'At the Bauhaus, students hung their work on the wall and talked about it. The best teachers, like László Moholy-Nagy, did not say «nice» or «ugly». They asked «what are you trying to do?» and «does it succeed?». Critique is a skill, and it starts with how you look at your own work.'),
+    hook: hook('1930s', 'Critique as a skill', 'In art workshops, work is discussed openly, in front of everyone. Useful critique does not just say «nice» or «bad». It asks «what are you trying to do?» and «does it work?». Critique is a skill, and it starts with how you look at your own work.'),
     predict: guess('What is the most useful question for judging a photo, yours or someone else’s?', ['«Do I like it?»', '«What is it trying to do, and does it succeed?»', '«Is it technically perfect?»', '«Will it get likes?»'], 1, 'Judging by intent is fair and useful. A blurred photo can be excellent if the blur serves what it wants to say.'),
     why: [
       'For your own work: describe first (what is there), then ask what you wanted, then whether you achieved it, and what you would change. Leave time between the shot and the judgement.',

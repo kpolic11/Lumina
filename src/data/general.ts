@@ -38,7 +38,7 @@ const tipsEl: TipText[] = [
   {
     title: 'Η καλύτερη κάμερα είναι αυτή που έχεις μαζί σου',
     tagline: 'Μην περιμένεις ακριβό εξοπλισμό για να δημιουργήσεις.',
-    description: 'Ο Καρτιέ-Μπρεσόν φωτογράφιζε σχεδόν πάντα με μια μικρή Leica και έναν φακό 50 mm. Οι περιορισμοί δεν τον εμπόδισαν, τον βοήθησαν να δει. Το κινητό στην τσέπη σου έχει δυνατότητες που οι πρωτοπόροι του 20ού αιώνα δεν φαντάζονταν: μάθε τα όριά του και δούλεψε μέσα σε αυτά.',
+    description: 'Ο Καρτιέ-Μπρεσόν φωτογράφιζε συνήθως με μια μικρή Leica και έναν φακό 50 mm. Οι περιορισμοί δεν τον εμπόδισαν, τον βοήθησαν να δει. Το κινητό στην τσέπη σου έχει δυνατότητες που οι πρωτοπόροι του 20ού αιώνα δεν φαντάζονταν: μάθε τα όριά του και δούλεψε μέσα σε αυτά.',
     practicalAction: 'Πέρασε μια εβδομάδα φωτογραφίζοντας μόνο με το κινητό σου, εστιάζοντας στη στιγμή και στο φως.',
     keyRule: 'Το μάτι και η σκέψη τραβούν τη φωτογραφία, όχι τα megapixel.',
   },
@@ -97,7 +97,7 @@ const tipsEn: TipText[] = [
   {
     title: 'The best camera is the one you have with you',
     tagline: 'Don’t wait for expensive gear to start creating.',
-    description: 'Cartier-Bresson almost always shot with a small Leica and a 50 mm lens. The limits did not hold him back, they helped him see. The phone in your pocket can do things the pioneers of the twentieth century never imagined: learn its limits and work within them.',
+    description: 'Cartier-Bresson usually shot with a small Leica and a 50 mm lens. The limits did not hold him back, they helped him see. The phone in your pocket can do things the pioneers of the twentieth century never imagined: learn its limits and work within them.',
     practicalAction: 'Spend a week shooting only with your phone, focusing on the moment and the light.',
     keyRule: 'The eye and the mind take the picture, not the megapixels.',
   },

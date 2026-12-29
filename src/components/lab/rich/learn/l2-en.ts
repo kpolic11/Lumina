@@ -90,7 +90,7 @@ export const L2_EN: Learn = {
       ['With compensation white became white and black became black', 'Usually +1.5 to +2 for white, −1.5 to −2 for black.']),
   },
   'metering-modes': {
-    hook: hook('1983', 'The camera that «reads» the scene', 'The 1983 Nikon FA introduced matrix metering: it split the scene into five zones and compared it with a database of thousands of photographs. Today cameras recognise faces and sky. But when the scene is tricky, you know better what matters.'),
+    hook: hook('1983', 'The camera that «reads» the scene', 'The 1983 Nikon FA brought the first matrix metering: it split the scene into five zones and a program judged the scene instead of simply averaging it. Cameras now recognise faces and sky. But when a scene is difficult, you know better what matters.'),
     predict: guess('An actor on stage under a spotlight, everything around black. Which metering?', ['Matrix / Evaluative', 'Centre-weighted', 'Spot on the face', 'It does not matter'], 2, 'Matrix sees lots of black and opens up, and the face burns out. Spot measures only the face, so it comes out right and the darkness stays dark.'),
     why: [
       'Matrix/Evaluative: the whole scene, «smart», good for most. Centre-weighted: mostly the centre, predictable. Spot: only a small area (1–5%), for tricky light.',
@@ -126,7 +126,7 @@ export const L2_EN: Learn = {
       ['You know when the sky burns out', 'When the histogram touches the right or the area blinks.']),
   },
   'dynamic-range': {
-    hook: hook('1856', 'A sea from two negatives', 'Gustave Le Gray joined two negatives to show both clouds and waves, because no plate could hold both. It was the first HDR. The problem remains: the eye sees a much wider range of brightness than a sensor.'),
+    hook: hook('1856', 'A sea from two negatives', 'Gustave Le Gray joined two negatives to show both the clouds and the waves, because no single plate could hold both. Many see it as an ancestor of HDR. The problem remains: the eye sees a far wider range of brightness than a sensor.'),
     predict: guess('You are inside a room looking at a sunny garden. What happens in the photo?', ['Everything looks as the eye sees it', 'Either the room is dark or the garden is burned out', 'The garden comes out dark', 'Focus is lost'], 1, 'The difference between a bright garden and a shady room can be 10+ stops. The camera has to choose, or merge several shots (HDR).'),
     why: [
       'Dynamic range: the difference in stops between the darkest and brightest areas a camera records with detail. Modern cameras 12–14 stops; phones less per frame, but they combine many.',
@@ -164,7 +164,7 @@ export const L2_EN: Learn = {
       ['In one shot an element breaks the symmetry', 'Wait for someone to pass.']),
   },
   'comp-negative': {
-    hook: hook('1930s', 'One person, a lot of sky', 'Bauhaus photographers, and later Japanese photographers like Shoji Ueda, placed people small in vast empty spaces such as dunes or sky. The «nothing» around the subject is not empty. It says loneliness, calm, scale.'),
+    hook: hook('1940s', 'One person, lots of space', 'From the late 1940s the Japanese photographer Shoji Ueda placed small figures on the empty sand dunes of Tottori, with lots of sky around them. The «nothing» around a subject is not empty. It says loneliness, calm, scale.'),
     predict: guess('What does negative space mainly offer?', ['More detail', 'Breathing room and feeling, and it emphasises the subject', 'A brighter image', 'Nothing, it is waste'], 1, 'A small subject in a large empty space draws the eye precisely because it is alone. And the space sets the mood.'),
     why: [
       'Negative space is the area around the subject: sky, wall, water, fog. It must be simple, with nothing competing.',
@@ -274,7 +274,7 @@ export const L2_EN: Learn = {
 
   /* ───── Lenses ───── */
   'lens-focal': {
-    hook: hook('1925', 'The 50mm', 'The Leica I had a 50mm lens, because its angle was thought close to what the eye sees. Decades of photojournalism were made with 35mm and 50mm. Cartier-Bresson hardly ever changed lenses. Focal length is the first choice in «how you see».', 'leicaI', 'The Leica I'),
+    hook: hook('1925', 'The 50mm', 'The Leica I had a 50mm lens, and 50mm became known as the «normal» lens for 35mm. Decades of photojournalism were shot on 35mm and 50mm. Cartier-Bresson worked mostly with a 50mm. Focal length is the first choice about «how you see».', 'leicaI', 'The Leica I'),
     predict: guess('What does a 200mm lens do compared with a 24mm, from the same spot?', ['Shows a wider angle', 'Shows a much narrower angle, like a magnifier', 'Shows the same image', 'Changes the colours'], 1, 'Long focal length = narrow angle = «magnifies» a small part of the scene. Short focal length = wide angle = more in the frame.'),
     why: [
       'Wide (14–35mm): lots of scene, emphasises the foreground, for landscapes, interiors, street. Normal (40–60mm): natural view. Tele (85mm+): isolates, compresses, for portraits, sports, wildlife.',
@@ -300,7 +300,7 @@ export const L2_EN: Learn = {
 
   /* ───── Colour theory ───── */
   'ct-making': {
-    hook: hook('1861', 'The first colour photograph', 'The physicist James Clerk Maxwell photographed a tartan ribbon three times, through red, green and blue filters. Then he projected the three images together through the same filters. The ribbon appeared on the screen in colour. Every screen and sensor still works this way.', 'tartanRibbon', 'Maxwell’s tartan ribbon'),
+    hook: hook('1861', 'The first colour photograph', 'In 1861 the physicist James Clerk Maxwell had the photographer Thomas Sutton photograph a tartan ribbon three times, through red, green and blue filters. Then he projected the three images together through the same filters, and the ribbon appeared in colour on the screen. Screens and sensors still work on the same principle.', 'tartanRibbon', 'Maxwell’s tartan ribbon'),
     predict: guess('On a computer screen, red + green light makes…', ['Brown', 'Yellow', 'Black', 'Purple'], 1, 'Light adds: red + green = yellow, and all together = white. Ink does the opposite: colours subtract light, and all together make almost black.'),
     why: [
       'Additive system (RGB): screens, sensors, projectors. Start from black and add light.',
@@ -372,7 +372,7 @@ export const L2_EN: Learn = {
       ['Someone else guesses the emotion without being told', 'If not, strengthen the colour or remove what contradicts it.']),
   },
   'ct-palette': {
-    hook: hook('1980s', 'Saul Leiter’s palette', 'Saul Leiter photographed New York through misty glass and snow, and often a picture had only two colours: a grey and a red umbrella. He was recognised as a colour photographer very late, around 2000. Fewer colours can mean a stronger image.'),
+    hook: hook('1950s', 'Saul Leiter\'s palette', 'Saul Leiter photographed New York through steamed-up glass and snow, and his pictures often had almost only two colours: a grey and a red umbrella. The wider public came to know his colour work very late, with the book «Early Color» in 2006. Fewer colours can mean a stronger picture.'),
     predict: guess('Your photo has ten different strong colours and looks chaotic. What do you do?', ['Raise saturation further', 'Limit the palette: crop, change angle, or tone down colours that do not help', 'Add a rainbow filter', 'Nothing'], 1, 'When everything shouts, nothing is heard. A limited palette (2–3 colours) makes the image coherent.'),
     why: [
       'Limited palette: a few colours that go together, often with one dominant. Monochrome: one colour in many intensities (e.g. all blue at blue hour).',
@@ -525,7 +525,7 @@ export const L2_EN: Learn = {
       ['You got at least one portrait with a «yes»', 'If not, carry on next time. It gets easier.']),
   },
   'ws-street': {
-    hook: hook('1932', 'The man jumping the puddle', 'Behind the Saint-Lazare station, Henri Cartier-Bresson photographed a man jumping over a puddle at the exact moment his feet touch nothing. It was not luck. He had seen the scene, waited, and was ready.'),
+    hook: hook('1932', 'The man jumping the puddle', 'In 1932, behind the Saint-Lazare station, Henri Cartier-Bresson put his lens through a gap in a wooden fence and photographed a man leaping over a puddle, at the moment his feet touch nothing. Through the gap he could not look through the viewfinder, and he himself said it was luck. But luck finds the person who is there, camera ready.'),
     predict: guess('What makes the difference in street photography?', ['A very long telephoto', 'Patience and a ready camera: set before anything happens', 'Auto mode', 'Shooting only at noon'], 1, 'Moments last fractions of a second. If you are setting the camera when they happen, you miss them. Set up first and wait.'),
     why: [
       'Find a scene (light, background, lines) and wait for the story to walk in. This is called «fishing».',

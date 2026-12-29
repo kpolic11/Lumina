@@ -4,7 +4,7 @@ import { hook, guess, go, type Learn } from './h';
 export const L1_EN: Learn = {
   /* ───── Light ───── */
   'exp-light': {
-    hook: hook('1867', 'One window, one face', 'Julia Margaret Cameron photographed at her home on the Isle of Wight with a single side window. She had no lamps, only the direction of the light, and with it she made the astronomer John Herschel look like a sculpture. Before any setting, a photographer looks at where the light comes from.', 'cameronHerschel', 'Portrait of John Herschel by Julia Margaret Cameron'),
+    hook: hook('1867', 'One light, one face', 'In April 1867 Julia Margaret Cameron photographed the astronomer John Herschel at his home in Kent, England. In the portrait the light falls strongly from one side, and around the face there is only darkness. The face looks sculpted. Before any setting, a photographer looks at where the light comes from.', 'cameronHerschel', 'Portrait of John Herschel by Julia Margaret Cameron'),
     predict: guess('You want a face to look solid, like a sculpture. Where should the light come from?', ['From the front, from the camera', 'From the side, about 45°', 'From straight above', 'It does not matter'], 1, 'Side light leaves half the face in shadow. Shadows tell the eye where the face comes forward and where it recedes. Front light erases them and the face looks flat.'),
     why: [
       'The eye reads shape from shadows. A ball lit from the front looks like a disc. Lit from the side, it looks like a sphere.',
@@ -17,7 +17,7 @@ export const L1_EN: Learn = {
       ['You can say which of the three you like and why', 'Put them side by side and ask which shows the shape best.']),
   },
   'light-quality': {
-    hook: hook('1855', 'A merciless sun', 'Roger Fenton photographed the Crimean War under a burning sun. In «The Valley of the Shadow of Death» there is no one, only cannonballs and hard, cutting shadows. Hard light can make a picture feel bare and harsh, like that day.', 'fentonValley', 'The Valley of the Shadow of Death, Roger Fenton'),
+    hook: hook('1855', 'A road of cannonballs', 'On 23 April 1855, during the Crimean War, Roger Fenton made «The Valley of the Shadow of Death», within range of enemy fire. There is no one in it, only an empty road covered with cannonballs. The mood does not come from people. It comes from the landscape and the light. Hard light gives crisp shadows; soft light erases them.', 'fentonValley', 'The Valley of the Shadow of Death, Roger Fenton'),
     predict: guess('Which light gives the softest shadows on a face?', ['Midday sun', 'A small flash on the camera', 'An overcast sky', 'A spotlight far away'], 2, 'A cloud becomes a huge light source lighting from many sides at once. Shadows fill in and their edges fade gently.'),
     why: [
       'Hardness does not depend on how strong the light is, but on how big the source looks from the subject. The sun is huge, but so far away that it looks like a small dot. That is why it gives hard shadows.',
@@ -42,7 +42,7 @@ export const L1_EN: Learn = {
       ['You know which hour suits this spot best', 'Think about where the light fell and what it showed each time.']),
   },
   'exp-whitebalance': {
-    hook: hook('1907', 'Colour from potatoes', 'The Lumière brothers launched the Autochrome, the first practical colour photography, with grains of potato starch dyed orange, green and violet. The same problem has existed ever since: «white» light is never the same. A bulb is orange, shade is blue. The eye adapts; the camera has to be told.'),
+    hook: hook('1907', 'Colour from potatoes', 'The Lumière brothers launched the Autochrome, the first practical colour photography, with grains of potato starch dyed red-orange, green and blue-violet. The same problem has existed ever since: «white» light is never the same. A bulb is orange, shade is blue. The eye adapts; the camera has to be told.'),
     predict: guess('You shoot under a tungsten bulb and everything comes out orange. What setting do you choose?', ['Daylight (5500K)', 'Tungsten (about 3200K)', 'Shade (7500K)', 'Cloudy'], 1, 'You tell the camera «the light is orange» and it adds blue to cancel it. «Shade» or «Cloudy» would make it even more orange.'),
     why: [
       'Every source has its own colour, measured in Kelvin: a candle about 1900K, a bulb 3000K, midday sun 5500K, shade under blue sky 7000K and up.',
@@ -58,7 +58,7 @@ export const L1_EN: Learn = {
       ['You found a case where the «wrong» colour looks better', 'Warmth at sunset or the blue of the blue hour is often a choice, not a mistake.']),
   },
   'light-portrait': {
-    hook: hook('1630', 'A triangle on the cheek', 'Rembrandt painted his portraits by a high side window. On the dark side of the face he left a small bright triangle under the eye. Three centuries later, Hollywood photographers named that light after him, and we still use it.'),
+    hook: hook('1630', 'A triangle on the cheek', 'In a number of his portraits Rembrandt lights the face from above and to the side, leaving a small bright triangle under the eye on the shadow side. In 1915 the director Cecil B. DeMille called this kind of lighting «Rembrandt lighting», and photographers have kept the name ever since.'),
     predict: guess('In which lighting pattern is the light high and straight in front, with a small shadow under the nose?', ['Rembrandt', 'Butterfly', 'Split', 'Loop'], 1, 'The shadow under the nose looks like a small butterfly. It is the classic beauty and old-Hollywood light, because it lifts the cheekbones.'),
     why: [
       'The four patterns are the same lamp moving around the face: butterfly (front, high), loop (a little to the side), Rembrandt (about 45°, triangle on the cheek), split (90°, half the face in shadow).',
@@ -71,7 +71,7 @@ export const L1_EN: Learn = {
       ['You can name the four patterns by looking at your photos', 'Look at the nose shadow: where does it fall in each one?']),
   },
   'light-key': {
-    hook: hook('1900', 'Darkness and white', 'Around 1900 many pictorialists printed images almost entirely in dark tones, for mystery. Later, 1960s fashion went to the other extreme: white backdrops, almost no shadows. Low key and high key are not exposure mistakes. They are moods.'),
+    hook: hook('1900', 'Darkness and white', 'Around 1900 many pictorialists printed dark, soft images, like Steichen\'s «The Pond—Moonlight». Later, other photographers preferred white backgrounds and almost no shadows. Low key and high key are not exposure mistakes. They are moods.'),
     predict: guess('In a low key photo, what does the histogram show?', ['Most data on the left, in the darks', 'Most on the right', 'Evenly everywhere', 'One peak in the middle'], 0, 'Low key is dark on purpose, so the histogram piles up on the left. What matters is that the subject still has detail and light where it should.'),
     why: [
       'High key: bright tones, few shadows, a feeling of lightness, clarity, joy. Low key: dark tones, a little light that picks what you see, a feeling of drama and mystery.',
@@ -85,7 +85,7 @@ export const L1_EN: Learn = {
 
   /* ───── Exposure ───── */
   'exp-what': {
-    hook: hook('1826', 'Hours for one image', 'The oldest surviving photograph, Niépce’s «View from the Window at Le Gras», needed hours, perhaps days, of exposure. That is why the sun lights both sides of the buildings. Ever since, photography has been the same question: how much light must reach the material for the picture to come out right?', 'leGras', 'View from the Window at Le Gras, Niépce'),
+    hook: hook('1826', 'Hours for one picture', 'The oldest surviving photograph, Niépce’s «View from the Window at Le Gras», needed hours, perhaps days, of exposure. That is why the sun lights both sides of the buildings. Ever since, photography has been the same question: how much light must reach the material for the picture to come out right?', 'leGras', 'View from the Window at Le Gras, Niépce'),
     predict: guess('A photo came out too dark. What does that mean?', ['Too little light reached the sensor', 'Too much light reached it', 'The lens was dirty', 'The card was full'], 0, 'Exposure is the amount of light that reaches the sensor. Little light, a dark image (underexposure). Too much light, a white image (overexposure).'),
     why: [
       'Think of a bucket filling with water from a tap. The aperture is how wide the tap is open. The shutter is how long you leave it open. ISO is how big the bucket is: a small bucket fills faster, but the water splashes.',
@@ -110,7 +110,7 @@ export const L1_EN: Learn = {
       ['You can say how many stops apart two photos are', 'Count how many times the time doubled or halved.']),
   },
   'exp-aperture': {
-    hook: hook('1932', 'Group f/64', 'Ansel Adams, Imogen Cunningham and Edward Weston named a group after an aperture: f/64, the smallest their cameras had. They wanted everything sharp, from the stone at their feet to the mountains. It was their answer to the soft, «painterly» photography of the time.', 'adamsTetons', 'The Tetons and the Snake River, Ansel Adams'),
+    hook: hook('1932', 'Group f/64', 'Ansel Adams, Imogen Cunningham, Edward Weston and others formed a group named after an aperture: f/64, one of the smallest apertures on the lenses of their large-format cameras. They wanted everything sharp, from the stone at their feet to the mountains. It was their answer to the soft, «painterly» photography of the time.', 'adamsTetons', 'The Tetons and the Snake River, Ansel Adams'),
     predict: guess('You want a portrait with a blurred background. Which aperture?', ['f/16', 'f/8', 'f/1.8', 'It does not matter'], 2, 'A small f-number means a wide opening: lots of light and shallow depth of field. Only the plane you focused on is sharp; what is in front and behind blurs.'),
     why: [
       'The aperture is a hole that opens and closes inside the lens. It does two jobs at once: it controls how much light comes in and how much of the scene is sharp.',
@@ -134,7 +134,7 @@ export const L1_EN: Learn = {
       ['You know up to which ISO you like the result on your device', 'Remember that number: it is your limit for night shots.']),
   },
   'exp-equivalent': {
-    hook: hook('1955', 'The EV number', 'In the 1950s German makers put an EV (Exposure Value) scale on lenses. You coupled shutter and aperture, and turning one changed the other automatically. The brightness stayed the same. The idea was simple: many combinations give the same exposure.'),
+    hook: hook('1955', 'The EV number', 'In the 1950s an EV (Exposure Value) scale appeared on shutters and lenses. You coupled shutter and aperture, and turning one changed the other automatically. The brightness stayed the same. The idea was simple: many combinations give the same exposure.'),
     predict: guess('You have f/8, 1/125 s, ISO 100. Which gives the same brightness?', ['f/5.6, 1/250 s, ISO 100', 'f/5.6, 1/60 s, ISO 100', 'f/11, 1/250 s, ISO 100', 'f/8, 1/250 s, ISO 100'], 0, 'Opening the aperture one stop (f/8 → f/5.6) lets in twice the light. Making the shutter twice as fast (1/125 → 1/250) lets in half. They cancel out.'),
     why: [
       'The same brightness can come from many combinations. They are not the same photographs: f/2 blurs the background, 1/1000 freezes motion, ISO 6400 brings noise.',
@@ -146,7 +146,7 @@ export const L1_EN: Learn = {
       ['You see a difference in depth or motion', 'Pick a subject with movement and a distant background so it shows.']),
   },
   'exp-modes': {
-    hook: hook('1938', 'The camera that measures by itself', 'The 1938 Super Kodak Six-20 was the first camera that set exposure by itself. Photographers feared «automatic» would kill the craft. In the end they kept the best of it: the photographer decides what matters, the camera does the arithmetic.'),
+    hook: hook('1938', 'The camera that meters itself', 'The 1938 Super Kodak Six-20 was the first production camera that set the exposure by itself. The division of labour has stayed the same ever since: the photographer decides what matters, the camera does the arithmetic.'),
     predict: guess('You want to control background blur and let the camera find the speed. Which mode?', ['M', 'S (Tv)', 'A (Av)', 'Auto'], 2, 'In A (Aperture priority) you choose the aperture, that is depth of field, and the camera finds the shutter. It is the most common mode among professionals for still subjects.'),
     why: [
       'P: the camera picks aperture and shutter; you can shift them together. A: you pick aperture. S: you pick shutter. M: you pick everything.',
@@ -159,7 +159,7 @@ export const L1_EN: Learn = {
       ['In M the photo came out right with help from the on-screen meter', 'Bring the needle or scale to 0 before you press.']),
   },
   'exp-rules': {
-    hook: hook('1940s', 'The leaflet in the box', 'For decades, every box of Kodak film held a leaflet with icons: sun, cloud, shade, and the setting next to each. Thousands of amateurs got correct exposures without a meter. The Sunny 16 rule was born from that leaflet.'),
+    hook: hook('1940s', 'The leaflet in the box', 'For decades, film boxes held a leaflet with an exposure table: bright sun, overcast, shade, and the setting next to each. For Kodak Tri-X (ISO 400) it gave 1/500 at f/16 for bright sun. It is the same logic as the Sunny 16 rule: in sun, f/16 and a shutter speed close to the ISO.'),
     predict: guess('Bright sun, ISO 100, f/16. What speed does Sunny 16 give?', ['1/15 s', '1/100 s (or 1/125)', '1/1000 s', '1 s'], 1, 'In bright sun, at f/16 the shutter is 1 / ISO. At ISO 100, about 1/100. From there you count stops: f/8 needs 1/400, f/5.6 needs 1/800.'),
     why: [
       'The rule works because the sun is always about equally strong. For each «worse» light, open one stop: light overcast f/11, overcast f/8, heavy overcast f/5.6, shade or sunset f/4.',
@@ -222,7 +222,7 @@ export const L1_EN: Learn = {
       ['The line ends on something rather than fading into nothing', 'Wait for someone to pass, or find a subject at the end of the line.']),
   },
   'comp-framing': {
-    hook: hook('1970s', 'A window inside the picture', 'Ernst Haas, Saul Leiter and many street photographers shot through wet glass, doorways, gaps between people. The foreground became a second frame. The eye knows at once where to look, and the picture gains depth.'),
+    hook: hook('1950s', 'A window inside the picture', 'From the 1950s Saul Leiter, and many street photographers after him, shot through wet glass, doorways and gaps between people. The foreground became a second frame. The eye knows at once where to look, and the picture gains depth.'),
     predict: guess('What does a «frame within a frame» mainly do?', ['Lights the subject', 'Leads the eye to the subject and adds depth', 'Makes the photo brighter', 'Nothing, it is decorative'], 1, 'A door, an arch or branches around the subject work like arrows from every side. Because they are closer, they also show there is space between you and the subject.'),
     why: [
       'Windows, doors, arches, branches, bridges, even shadows: anything that closes the subject in on two or more sides.',
@@ -246,7 +246,7 @@ export const L1_EN: Learn = {
       ['You see details that did not show in the first', 'Make sure focus is in the right place (e.g. the eyes).']),
   },
   'comp-simplicity': {
-    hook: hook('1930', 'A pepper', 'Edward Weston photographed a single pepper against a dark background for weeks. «Pepper No. 30» shows nothing else: only shape, light and texture. The fewer things a photo has, the stronger each one becomes.'),
+    hook: hook('1930', 'A pepper', 'In August 1930 Edward Weston photographed several peppers over four days. «Pepper No. 30» shows nothing else: only shape, light and texture. The fewer things a photograph contains, the stronger each one becomes.'),
     predict: guess('Your photo has too many things and the subject gets lost. What do you try first?', ['More light', 'Take things away: change angle, get closer, pick a plain background', 'More saturation', 'A second subject'], 1, 'Simplicity is won by subtracting. A small change of position can put sky or a wall behind the subject instead of cars.'),
     why: [
       'Ask: what is the subject? Then: what in the frame does not help? Whatever does not help, distracts.',
@@ -258,7 +258,7 @@ export const L1_EN: Learn = {
       ['No bright or coloured spot at the edges pulls the eye', 'Crop it when editing, or get closer.']),
   },
   'comp-viewpoint': {
-    hook: hook('1920s', 'From above and below', 'The Russian Alexander Rodchenko thought photographs from eye level were «the most boring». He shot stairs from above, towers from below, people from strange angles. He wanted to show the familiar world as if seen for the first time.'),
+    hook: hook('1920s', 'From above and from below', 'The Russian Alexander Rodchenko mocked pictures taken «from the belly button», from the usual height. He shot stairs from above, towers from below, people from odd angles. He wanted to show the familiar world as if you were seeing it for the first time.'),
     predict: guess('How does a child look when you photograph from the child’s eye level instead of yours?', ['Smaller', 'More equal: you enter their world', 'Nothing changes', 'Blurrier'], 1, 'From above, the child looks small and «looked at». From their height, the photo shows the world the way they see it.'),
     why: [
       'From below: the subject looks big, powerful, imposing. From above: small, vulnerable, or a pattern (as in a plan view). From eye level: neutral, equal.',
@@ -309,7 +309,7 @@ export const L1_EN: Learn = {
       ['In one shot someone or something is inside the light', 'Be patient: set up and wait a few minutes.']),
   },
   'eye-intent': {
-    hook: hook('1936', 'A mother in California', 'Dorothea Lange took a handful of photographs of Florence Owens Thompson in a camp of farm workers, moving closer each time. In the last she kept only the mother’s face, her hand and the children turning away. She knew what she wanted to say, and each choice of frame said it.', 'migrantMother', 'Migrant Mother, Dorothea Lange'),
+    hook: hook('1936', 'A mother in California', 'Dorothea Lange photographed Florence Owens Thompson in a camp of farm workers. By her own account she made five exposures, working closer and closer from the same direction. The best-known one keeps only the mother\'s face, her hand and the children turning away. Every step closer cut out what was not needed.', 'migrantMother', 'Migrant Mother, Dorothea Lange'),
     predict: guess('Before you press, which question helps most?', ['«Is it pretty?»', '«What do I want the viewer to feel?»', '«How many megapixels do I have?»', '«Will it get likes?»'], 1, 'When you know what you want to say (loneliness, joy, tiredness, scale), you know what to do: how close to get, what to leave out, what light to wait for.'),
     why: [
       'Technique answers «how». Intent answers «why». Without intent, photos are often correct but empty.',
@@ -321,7 +321,7 @@ export const L1_EN: Learn = {
       ['You can name one choice (position, light, frame) you made for the word in each photo', 'If you cannot, shoot again with that question in mind.']),
   },
   'eye-daily': {
-    hook: hook('1970s', 'One photo a day', 'Many photographers, from Garry Winogrand who shot hundreds of rolls to today’s «365 projects», say the same: the eye is a muscle. It is not trained by one big trip a year. It is trained a little every day, where you live.'),
+    hook: hook('1970s', 'One photo a day', 'Many photographers, from Garry Winogrand, who photographed almost nonstop, to people doing «365 projects» today, say the same thing: the eye is a muscle. It is not trained by one big trip a year. It is trained a little every day, where you live.'),
     predict: guess('What helps you improve the most?', ['One big trip a year with lots of photos', 'A few photos every day, with a small theme and a look at them at the end', 'A new lens', 'Only looking at other people’s photos'], 1, 'Small, steady practice beats big and rare. And looking back at the end of the day is where you learn: what worked, what did not, and why.'),
     why: [
       'Set a small rule for each day: a colour, a shape, a kind of light, a word. The limit makes you look more carefully.',

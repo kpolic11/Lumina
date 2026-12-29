@@ -97,7 +97,7 @@ export const ch12: ChapterText = {
   },
   didYouKnow: [
     'Man Ray called his photograms “rayographs”, after his own surname.',
-    'Moholy-Nagy wrote that the illiterate of the future would be the one ignorant of photography, not of writing.',
+    'Moholy-Nagy is credited with the line that the illiterate of the future will be ignorant of the camera as well as the pen.',
     'Berenice Abbott spent decades saving and promoting Eugène Atget’s archive.',
     'The Bauhaus school closed in 1933, after the Nazis came to power.',
   ],

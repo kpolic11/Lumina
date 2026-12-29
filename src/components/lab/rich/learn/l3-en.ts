@@ -16,7 +16,7 @@ export const L3_EN: Learn = {
       ['You know why the detail does not come back in editing', 'When a pixel is full, the number is just «maximum». There is no information to recover.']),
   },
   'sensor-bayer': {
-    hook: hook('1976', 'Bryce Bayer’s mosaic', 'Bryce Bayer, a Kodak engineer, proposed in 1976 putting a tiny filter over each pixel: red, green or blue, with twice as many greens, because the eye is most sensitive there. Almost every digital camera and phone still uses his pattern.'),
+    hook: hook('1975', 'Bryce Bayer\'s mosaic', 'Bryce Bayer, a Kodak engineer, filed a patent in 1975 (granted in 1976): a tiny filter over each pixel, red, green or blue, with twice as many greens because the eye is most sensitive there. Almost every digital camera and phone still uses his pattern.'),
     predict: guess('In a Bayer filter, which colour has the most pixels?', ['Red', 'Green', 'Blue', 'Equal'], 1, 'Half the pixels are green, a quarter red, a quarter blue. The eye gets most of its detail information from green.'),
     why: [
       'Each pixel sees only one colour. The processor «guesses» the other two from its neighbours. This is called demosaicing.',
@@ -52,7 +52,7 @@ export const L3_EN: Learn = {
       ['You know how you will use it at night', 'If invariant: lower ISO to save the lights, brighten later.']),
   },
   'sensor-dual-iso': {
-    hook: hook('2016', 'Two amplifiers in every pixel', 'Cinema cameras like the Panasonic VariCam brought a trick: each pixel has two circuits, one for lots of light and one for little. So the camera has two «base» ISOs, for example 800 and 5000, and both are clean. Many stills cameras have it today.'),
+    hook: hook('2014', 'Two amplifiers in every pixel', 'Cinema cameras such as the 2014 Panasonic VariCam 35 introduced a trick: each pixel has two circuits, one for lots of light and one for little. So the camera has two «base» ISOs, for example 800 and 5000, and both are clean. Many stills cameras have it today too.'),
     predict: guess('A camera with dual native ISO 100 and 800. How does ISO 800 usually compare?', ['Worse than ISO 640', 'Often cleaner than ISO 640, because it switches circuit', 'The same', 'There is never any difference'], 1, 'At the second base ISO the camera switches to a circuit with lower read noise. That is why 800 can be cleaner than 640.'),
     why: [
       'The first base ISO gives maximum dynamic range. The second gives lower noise in little light, with slightly less range.',
@@ -214,7 +214,7 @@ export const L3_EN: Learn = {
       ['You know when you would use each', 'Mechanical for flash and fast motion, electronic for silence, EFCS on a tripod.']),
   },
   'sh-rolling': {
-    hook: hook('1912', 'The leaning car', 'Jacques-Henri Lartigue, aged 18, photographed a racing car speeding past. In the picture the wheels are oval and lean forward, while the spectators lean back. The shutter curtain travelled top to bottom, and each part of the image was recorded at a different moment. Today’s electronic shutter does the same.'),
+    hook: hook('1912', 'The leaning car', 'Jacques-Henri Lartigue, aged 18, photographed a racing car speeding past. In the picture the wheels are oval and lean forward, while the spectators lean back. The shutter slit travelled vertically across the plate while he swung the camera to follow the car, so each part of the image was recorded at a different moment. An electronic shutter does the same today.'),
     predict: guess('Shooting with an electronic shutter under LED lights, you see horizontal bands. What are they?', ['A broken sensor', 'Flicker: the lights pulse and each sensor line was read at a different brightness', 'Wrong WB', 'Noise'], 1, 'Lights pulse 100 times a second (on 50Hz mains). The sensor is read line by line, and each line catches a different moment of the flicker.'),
     why: [
       'Rolling shutter: the sensor is read top to bottom over a few milliseconds. Anything fast bends: propellers, golf clubs, a quick pan.',
@@ -226,7 +226,7 @@ export const L3_EN: Learn = {
       ['You found flicker bands under some light', 'Try a very fast shutter (1/2000+) in Pro mode.']),
   },
   'sh-long': {
-    hook: hook('1990s', 'The sea like fog', 'Hiroshi Sugimoto photographed sea horizons around the world with exposures of many minutes. Michael Kenna photographs landscapes at night with exposures of hours. The sea turns to glass, the clouds to brushstrokes. A long exposure shows time, not the moment.'),
+    hook: hook('1980', 'The sea as mist', 'Since 1980 the Japanese artist Hiroshi Sugimoto has photographed sea horizons around the world, with exposures of up to hours. Michael Kenna photographs landscapes at night, also with very long exposures. The sea turns to glass, the clouds to brushstrokes. A long exposure shows time, not a moment.'),
     predict: guess('You want a 30 s exposure of the sea at midday. What do you need?', ['High ISO', 'A dark ND filter, e.g. 10 stops', 'Flash', 'A wide aperture'], 1, 'In sun, even at f/16 and ISO 100, the shutter would be about 1/100. For 30 s you need 10–12 stops less light: that is what an ND filter does.'),
     why: [
       'ND filters: «sunglasses» for the lens. ND8 = 3 stops, ND64 = 6 stops, ND1000 = 10 stops. They do not change colour (ideally).',
@@ -300,7 +300,7 @@ export const L3_EN: Learn = {
       ['You saw that the shutter changes only the background', 'Keep aperture and ISO fixed to see it clearly.']),
   },
   'fl-offcamera': {
-    hook: hook('2006', 'Strobist', 'In 2006 photojournalist David Hobby started a blog, Strobist, with a simple idea: take the flash off the camera. With a cheap flash on a stand and a wireless trigger, he showed millions of amateurs how to make studio light anywhere.'),
+    hook: hook('2006', 'Strobist', 'In 2006 the photojournalist David Hobby started a blog, Strobist, with a simple idea: take the flash off the camera. With a cheap flash on a stand and a wireless trigger, he showed a great many amateurs how to make studio light anywhere.'),
     predict: guess('Why does on-camera flash usually give ugly light?', ['It is too strong', 'It lights from the front, flatly, with a hard shadow behind the subject', 'It is too weak', 'It has the wrong colour'], 1, 'From the camera’s position, light erases volume (as with front light) and throws a shadow on the wall right behind. Move it, and you get direction.'),
     why: [
       'Three ways to improve flash: bounce (point it at a ceiling or wall), diffuse (softbox, umbrella), off camera (wireless, on a stand, 45° to the side).',
@@ -376,7 +376,7 @@ export const L3_EN: Learn = {
 
   /* ───── Advanced editing ───── */
   'ed-curves': {
-    hook: hook('1990', 'The line that does everything', 'Photoshop 1.0 in 1990 already had Curves, a diagonal line where the bottom axis is the tone you have and the side axis the tone you want. Professionals say that if you learn only one tool, learn this one.'),
+    hook: hook('1990', 'The line that does everything', 'Photoshop 1.0 in 1990 brought tonal adjustment of photographs to the computer. The most powerful tonal tool is Curves: a diagonal line where the bottom axis is the tone you have and the side axis the tone you want. If you learn only one tool well, learn this one.'),
     predict: guess('What does an S-shaped curve (shadows down, highlights up) do?', ['Reduces contrast', 'Increases contrast in the midtones', 'Changes only colour', 'Nothing'], 1, 'By darkening shadows and brightening highlights, the line gets steeper in the middle: that is where contrast rises.'),
     why: [
       'Raise a point and you brighten that tone. Lower it and you darken it. Steeper slope = more contrast there, flatter = less.',
@@ -388,7 +388,7 @@ export const L3_EN: Learn = {
       ['The final version has no burned highlights or crushed shadows', 'Make the moves gentler.']),
   },
   'ed-local': {
-    hook: hook('1950s', 'W. Eugene Smith’s hands', 'W. Eugene Smith spent days in the darkroom on one print. In «Country Doctor» and Minamata he lightened a face with his hands and darkened the rest, to lead the eye. It is called dodge & burn. Today you do it with masks.'),
+    hook: hook('1950s', 'W. Eugene Smith\'s hands', 'W. Eugene Smith was famous for how hard he worked on his prints. In «Country Doctor» and in Minamata he lightened a face and darkened the rest to guide the eye. We call it dodge & burn. Today you do it with masks.'),
     predict: guess('You want the eye to go to the face in a portrait with a bright background. What do you do locally?', ['Brighten the background', 'Brighten the face a little and darken the background and edges a little', 'Raise saturation everywhere', 'Nothing'], 1, 'The eye goes to the brightest area. With a little dodge on the face and a little burn around it, the face becomes the lead without the edit showing.'),
     why: [
       'Tools: brush, graduated filter (for sky), radial filter (for the subject), automatic masks (subject, sky, people).',
@@ -400,7 +400,7 @@ export const L3_EN: Learn = {
       ['The edits do not look like «blotches»', 'Increase the feather (soft edge) and reduce the strength.']),
   },
   'ed-merge': {
-    hook: hook('1850s', 'Joining pieces', 'Oscar Rejlander joined 32 negatives for «The Two Ways of Life» in 1857. Le Gray joined sea and sky. City panoramas were many photos pasted side by side. Today software does in seconds what then took days.'),
+    hook: hook('1850s', 'Joining pieces', 'Oscar Rejlander combined more than 30 negatives for «The Two Ways of Life» in 1857. Le Gray joined sea and sky. City panoramas were many photographs pasted side by side. Today software does in seconds what then took days.'),
     predict: guess('You want a panorama from several shots. What must stay fixed?', ['Only focus', 'Exposure, white balance and focus, with 30% overlap', 'Nothing, the software fixes it', 'Only WB'], 1, 'If the camera changes exposure or WB between shots, you will see bands. In M, with fixed WB and focus, the software stitches cleanly.'),
     why: [
       'HDR: 3–5 shots at different exposures, same frame (tripod). Merge for a range that does not fit in one.',
@@ -475,7 +475,7 @@ export const L3_EN: Learn = {
       ['You picked the best one and know why', 'The first and last photos matter most.']),
   },
   'series-text': {
-    hook: hook('1936', 'Words and pictures', 'James Agee and Walker Evans spent a month with three farming families in Alabama. Their book, «Let Us Now Praise Famous Men», has Evans’s photos at the start with no captions at all, then 400 pages of text. The relationship between image and word is also a decision.'),
+    hook: hook('1936', 'Words and pictures', 'In the summer of 1936 James Agee and Walker Evans spent several weeks with three farming families in Alabama. Their book, «Let Us Now Praise Famous Men», opens with Evans\'s photographs without a single caption, followed by hundreds of pages of text. How pictures and words relate is also a decision.'),
     predict: guess('What should a good caption usually do?', ['Describe what is already visible', 'Give what is not visible: where, when, who, some context', 'Tell the viewer what to feel', 'Be as long as possible'], 1, 'The image shows. The caption completes: names, place, time, one fact that changes how you see.'),
     why: [
       'Title: short, memorable, points to the idea without «solving» it. Captions: information, not emotion. Artist statement: what, why, how, in 150–300 words, plainly.',
@@ -525,7 +525,7 @@ export const L3_EN: Learn = {
       ['The most important point (e.g. an eye, a flower’s centre) is sharp', 'Take many shots moving slightly. One will work.']),
   },
   'ws-product': {
-    hook: hook('1920s', 'Edward Steichen’s objects', 'Before becoming MoMA’s director of photography, Edward Steichen shot advertising: matches, spoons, creams. He showed that a simple object, in the right light, can be as beautiful as a sculpture. Product photography is mainly control of light and reflections.'),
+    hook: hook('1920s', 'Edward Steichen\'s objects', 'Before he became director of photography at MoMA, Edward Steichen shot advertising: lotion, soap, silverware. He showed that a simple object, in the right light, can be as beautiful as a sculpture. Product photography is mostly control of light and reflections.'),
     predict: guess('You photograph a shiny bottle and see the lamp as an ugly white blob. What do you do?', ['Lower exposure', 'Use a large, soft source (softbox, paper) and place it so the reflection becomes a clean strip', 'On-camera flash', 'Raise ISO'], 1, 'On shiny surfaces you see the source as a reflection. A large, even source gives a clean, elongated reflection that shows the shape.'),
     why: [
       'Matte objects: soft side light for texture and volume. Shiny ones: large sources and black or white cards to control reflections. Transparent (glass): light from behind or the sides.',
